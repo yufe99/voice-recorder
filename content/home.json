@@ -19,61 +19,57 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Every step happens in the page in front of you, from the permission prompt to the downloaded file.",
+      "body": "Four steps, all of them on this page: you allow the microphone, you watch the take, you trim the ends, you export the file.",
       "steps": [
         {
           "title": "Allow the microphone",
-          "body": "The browser asks once for microphone permission, then captures the built-in microphone through the [standard recording interface every major browser ships with](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder)."
+          "body": "The browser asks once for microphone permission, then hands the live stream to this page through the [standard recording interface every major browser ships with](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder). Nothing is sent anywhere while you speak."
         },
         {
           "title": "Watch the take",
-          "body": "A live waveform draws the level as you speak and a timer counts the seconds, so you can see where a passage starts."
+          "body": "A live waveform draws the level as you speak and a timer counts the seconds, so you can see where a passage starts and how loud you are talking."
         },
         {
           "title": "Pause and resume",
-          "body": "Pause freezes the capture and Resume continues it in the same take, so one file holds several passages without a second recording."
+          "body": "Pause freezes the capture and Resume continues it in the same take, so one file can hold several passages without a second recording."
         },
         {
-          "title": "Stop and check",
-          "body": "Stop ends the take. You get a playable recording with its duration and file size, and you can listen before you export."
-        },
-        {
-          "title": "Trim the silence",
-          "body": "In the waveform editor, drag the two handles to set where the take begins and ends, then Confirm trim keeps only what is between them."
+          "title": "Stop, trim and export",
+          "body": "Stop ends the take and shows a playable recording with its duration and file size. Drag the two handles in the waveform to cut the silence at each end, then pick a format and export."
         }
       ]
     },
     {
       "id": "formats-and-export",
       "title": "Formats and export",
-      "body": "You pick the format at export time, and the file lands in your downloads folder.",
+      "body": "You pick the format at export time, and the file lands in your own downloads folder.",
       "steps": [
         {
           "title": "MP3",
-          "body": "MP3 is a compressed format, so a spoken note stays light to send and plays in almost any player."
+          "body": "MP3 is a compressed format, so a spoken note stays small to send and plays in almost any player."
         },
         {
           "title": "WAV",
-          "body": "WAV keeps the audio uncompressed, which is the format to pick when you plan to edit the file in your own software later."
+          "body": "WAV keeps the audio uncompressed. Pick it when you plan to edit the file in your own software afterwards."
         },
         {
           "title": "WebM",
-          "body": "WebM is the container the browser records in natively, with Opus audio inside."
+          "body": "WebM is the container the browser records in natively, with Opus audio inside it."
         },
         {
           "title": "Export",
-          "body": "Export writes the chosen file to your downloads folder, ready for you to rename, share or upload somewhere else yourself."
+          "body": "Export writes the chosen file to your downloads folder, ready for you to rename, share or upload somewhere else yourself. The recorder shows the format and the estimated size before you press it."
         }
       ]
     },
     {
       "id": "privacy-local-only",
       "title": "Your recording stays on your device",
-      "body": "Your recording stays on your device. The browser captures the microphone and writes the file to your own storage; the site only sends you the page.",
+      "body": "The browser captures the microphone and writes the file to your own storage. The site sends you the page and nothing else.",
       "items": [
         {
           "title": "Recording",
-          "body": "The microphone stream is captured by the browser itself. No audio bytes are sent to a Voice Recorder server, because the flow has no upload step."
+          "body": "The microphone stream is captured by the browser itself. No audio bytes are sent to a Voice Recorder server, because the flow has no upload step at all."
         },
         {
           "title": "Export",
@@ -81,18 +77,18 @@
         },
         {
           "title": "Transcription",
-          "body": "Transcribe runs a small speech-to-text model inside the browser. On-device transcription means the model downloads once, is cached on your device and the text appears beside the recording."
+          "body": "Transcribe runs a small speech-to-text model inside the page. The model downloads once, is cached on your device and the text appears beside the recording."
         },
         {
           "title": "Policy",
-          "body": "The [privacy policy](/privacy/) and the [cookie notice](/cookies/) spell out what this site does and does not do with your data."
+          "body": "The [privacy policy](/privacy/) and the [cookie notice](/cookies/) spell out what this site does and does not do with your data, and how you can check the claim yourself."
         }
       ]
     },
     {
       "id": "browser-support",
       "title": "Browser support matrix",
-      "body": "Every row was checked on 28 November 2026. Browsers can also recognise speech on the machine itself, and the [browser documentation on speech recognition](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) explains that recognition can be kept on the user's device; Voice Recorder runs its own small model in the page instead, so the text appears next to your recording.",
+      "body": "Every row was checked on 28 November 2026. Voice Recorder uses three browser capabilities: the recording interface, the microphone permission, and a small model that runs on your own machine for transcription.",
       "table": {
         "caption": "What each browser capability is used for, and when it was last checked",
         "columns": [
@@ -124,7 +120,7 @@
             "status": "working",
             "recordKey": "browser-support-permission",
             "observedAt": "2026-11-28",
-            "sourceUrl": "https://site.example/"
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia"
           },
           {
             "cells": [
@@ -135,7 +131,7 @@
             "status": "working",
             "recordKey": "browser-support-transcription",
             "observedAt": "2026-11-28",
-            "sourceUrl": "https://site.example/"
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
           }
         ],
         "lastCheckedAt": "2026-11-28"
@@ -157,7 +153,7 @@
     },
     {
       "question": "Is the recorder usable with a keyboard only?",
-      "answer": "Yes. Start, stop, pause, resume, the trim handles, the format choice and the export button are all reachable by keyboard, and each one announces its state to a screen reader. The [accessibility statement](/accessibility/) lists what we test and what still needs work."
+      "answer": "Yes. Start, stop, pause, resume, the trim handles, the format choice and the export button are all reachable by keyboard, and each one announces its state to a screen reader. R records, Space pauses, S stops and E exports. The [accessibility statement](/accessibility/) lists what we test and what still needs work."
     },
     {
       "question": "What if a recording sounds wrong or a feature is missing?",
@@ -244,6 +240,7 @@
           }
         ]
       }
-    ]
+    ],
+    "dateModified": "2026-11-28"
   }
 }

@@ -76,7 +76,7 @@
             "status": "working",
             "recordKey": "pricing-trimming",
             "observedAt": "2026-11-28",
-            "sourceUrl": "https://site.example/"
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext"
           },
           {
             "cells": [
@@ -87,7 +87,7 @@
             "status": "working",
             "recordKey": "pricing-export",
             "observedAt": "2026-11-28",
-            "sourceUrl": "https://site.example/"
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder"
           },
           {
             "cells": [
@@ -98,7 +98,7 @@
             "status": "working",
             "recordKey": "pricing-transcription",
             "observedAt": "2026-11-28",
-            "sourceUrl": "https://site.example/"
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
           },
           {
             "cells": [
@@ -109,7 +109,7 @@
             "status": "working",
             "recordKey": "pricing-account",
             "observedAt": "2026-11-28",
-            "sourceUrl": "https://site.example/"
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"
           }
         ],
         "lastCheckedAt": "2026-11-28"
@@ -124,7 +124,7 @@
   "faq": [
     {
       "question": "How does a free recorder pay for itself?",
-      "answer": "The site earns from display ads on the content pages, from marked recommendation links for microphones and audio gear placed after a finished recording, and from microphone sponsorships. None of it sits inside the recording screen, so a take is never interrupted by an ad."
+      "answer": "The site charges nothing and puts no ads on the page. Voice Recorder is free for every visitor, and the people who run it pay for the hosting and the model out of pocket. Nothing inside the recorder is sold, sponsored or interrupted by an advertisement."
     },
     {
       "question": "Do I need an account or a signup to record?",
@@ -169,7 +169,7 @@
             "name": "How does a free recorder pay for itself?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The site earns from display ads on the content pages, from marked recommendation links for microphones and audio gear placed after a finished recording, and from microphone sponsorships. None of it sits inside the recording screen, so a take is never interrupted by an ad."
+              "text": "The site charges nothing and puts no ads on the page. Voice Recorder is free for every visitor, and the people who run it pay for the hosting and the model out of pocket. Nothing inside the recorder is sold, sponsored or interrupted by an advertisement."
             }
           },
           {
@@ -231,6 +231,7 @@
           }
         ]
       }
-    ]
+    ],
+    "dateModified": "2026-11-28"
   }
 }

@@ -68,6 +68,9 @@
 .vr-status{font-size:15px;color:var(--muted);margin:var(--s2) 0 0}
 .vr-status strong{color:var(--text)}
 .vr-note{font-size:14px;color:var(--muted);margin:var(--s2) 0 0}
+.vr-notice{font-size:14px;line-height:1.5;color:var(--warn-ink);background:var(--warn-soft);border-left:3px solid var(--warn-line);padding:var(--space-related);margin:var(--space-related) 0 0;border-radius:4px}
+.vr-export-row{margin:var(--s3) 0 0}
+.vr-stack--loose{margin-top:var(--s3)}
 .vr-error{color:#A32C1D;font-weight:600}
 .vr-ok{color:var(--accent-deep);font-weight:600}
 .vr-progress{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;margin-top:var(--s2)}
@@ -115,13 +118,8 @@
 .vr-section{margin-block:var(--s6)}.vr-section>.container>:is(p,h2,h3,ul,ol,dl,.lead,.vr-list,.vr-faq){max-width:72ch;margin-inline:auto}.vr-section+.vr-section{margin-top:var(--s6)}
 /* a section that is also the page container keeps the container's centring */
 .container.vr-section{margin-block:var(--s6)}
-.vr-faq{margin:var(--s6) 0}
-.vr-faq details{border-bottom:1px solid var(--line);padding:var(--s3) 0}
-.vr-faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none}
-.vr-faq summary::-webkit-details-marker{display:none}
-.vr-faq summary::after{content:' +';color:var(--accent)}
-.vr-faq details[open] summary::after{content:' −'}
-.vr-faq p{margin:var(--s2) 0 0}
+.vr-faq-wrap{margin:var(--s6) 0 0}
+.vr-faq-wrap h2{margin:0 0 var(--s4)}
 .vr-list{margin:var(--s2) 0 0;padding-left:20px}
 .vr-list li{margin-bottom:var(--s2)}
 .vr-contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
@@ -287,7 +285,8 @@ img,svg,canvas{max-width:100%}
 .vr-foot-list a:hover{color:#fff;text-decoration:underline}
 
 /* the skip link stays out of the way until it is focused */
-.vr-skip{position:absolute;top:0;left:0;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;z-index:80;background:var(--surface);color:var(--accent);border-radius:0 0 var(--radius) 0}
+.vr-skip-wrap{position:relative;display:block}
+.vr-skip{position:absolute;top:0;left:clamp(16px,4vw,32px);width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;z-index:80;background:var(--surface);color:var(--accent);border-radius:0 0 var(--radius) 0}
 .vr-skip:focus{width:auto;height:auto;padding:12px 16px;overflow:visible;clip:auto;clip-path:none}
 
 /* cookies: what the browser keeps */
@@ -307,3 +306,51 @@ img,svg,canvas{max-width:100%}
 .vr-playmode{font:500 14px/1.3 inherit;color:var(--accent);background:transparent;border:1px solid var(--edge);border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
 .vr-playmode:hover{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
 .vr-playmode[aria-pressed="true"]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+
+.vr-meta{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+
+/* --- the tool's main control: the record button is the biggest thing in the panel --- */
+.controls .btn--primary.primary{min-width:230px;min-height:64px;font-size:20px;padding:0 32px;border-radius:var(--radius-lg)}
+@media (max-width:600px){.controls .btn--primary.primary{min-width:0;width:100%;min-height:56px;font-size:19px}}
+
+/* --- the closing action that sends the visitor back to the recorder --- */
+.vr-closing{padding-top:var(--s5);padding-bottom:var(--s6)}
+.vr-closing h2{margin:var(--s2) 0 var(--s2);font-size:var(--fs-h2)}
+.vr-closing .lead{margin-bottom:var(--s3);max-width:52ch}
+
+/* the freshness line sits on the teal band on the inner pages: it needs a
+   light ink there, the muted grey is only for light grounds. */
+.page-head .vr-meta{color:#D7E9E6}
+
+/* --- the home page below the recorder: one left edge, one reading measure --- */
+/* the reading blocks start at the container edge and stop at a 72ch measure;
+   the grids below them run the full width of the container. */
+.vr-section>.container>:is(p,h2,h3,ul,ol,dl,.lead,.vr-list,.vr-faq){max-width:72ch;margin-inline:0}
+.vr-read{max-width:72ch}
+.vr-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+.vr-side{position:sticky;top:var(--s4)}
+.vr-fig{margin:0}
+.vr-fig-svg{display:block;width:100%;height:auto;background:var(--surface);border-radius:var(--radius-lg)}
+.vr-fig figcaption{margin-top:var(--s2);font-size:15px;color:var(--muted);max-width:52ch}
+.vr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);margin:var(--s4) 0 0}
+.vr-tile{background:var(--surface);border-radius:var(--radius-lg);padding:var(--s3)}
+.vr-tile h3{margin:0 0 var(--s1);font-size:var(--fs-h3)}
+.vr-tile p{margin:0;font-size:16px;color:var(--muted)}
+.vr-keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4);margin:var(--s4) 0 0;padding:0;list-style:none}
+.vr-keys li{background:var(--surface-2);border-radius:var(--radius);padding:var(--s3)}
+.vr-keys strong{display:block;margin-bottom:var(--s1);font-size:var(--fs-h3)}
+.vr-keys span{display:block;font-size:16px;color:var(--muted)}
+.vr-faq{display:grid;gap:var(--s4);margin:0}
+.vr-faq>div{display:grid;grid-template-columns:minmax(200px,32%) minmax(0,1fr);gap:var(--s4)}
+.vr-faq dt{font-weight:600;font-size:18px;line-height:1.35}
+.vr-faq dd{margin:0;color:var(--muted)}
+@media (max-width:760px){.vr-faq>div{grid-template-columns:1fr;gap:var(--s1)}}
+@media (max-width:1000px){
+  .vr-split{grid-template-columns:1fr}
+  .vr-side{position:static}
+  .vr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .vr-tiles{grid-template-columns:1fr}
+  .vr-keys{grid-template-columns:1fr}
+}

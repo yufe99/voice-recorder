@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 
 export type ChromeLink = { href: string; label: string };
 export type ChromeNavItem = ChromeLink & { children?: ChromeLink[] };
@@ -18,18 +19,20 @@ export function SiteHeader({ config, currentPath }: { config: ChromeConfig; curr
   const nav = config.nav ?? [];
   const logo = config.brandLogo;
 
+  const pathname = usePathname();
+  const activePath = pathname ?? currentPath ?? "";
   const isCurrent = (href: string) => {
-    if (!currentPath) return false;
+    if (!activePath) return false;
     const clean = href.split("#")[0].replace(/\/$/, "") || "/";
-    const path = currentPath.replace(/\/$/, "") || "/";
+    const path = activePath.replace(/\/$/, "") || "/";
     return clean === path;
   };
 
   return (
     <>
-      <a className="vr-skip" href="#main">
+      <div className="vr-skip-wrap"><a className="vr-skip" href="#main">
         Skip to the recorder
-      </a>
+      </a></div>
       <header className="site-head">
         <div className="container head-in">
           <a className="brand" href="/">

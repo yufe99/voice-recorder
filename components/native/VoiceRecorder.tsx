@@ -214,6 +214,7 @@ async function clearDrafts(): Promise<void> {
 
 export default function VoiceRecorder({ s }: VoiceRecorderProps) {
   const [phase, setPhase] = useState<Phase>("idle");
+  const [micNotice, setMicNotice] = useState("");
   const [elapsed, setElapsed] = useState(0);
   const [hasTake, setHasTake] = useState(false);
   const [duration, setDuration] = useState(0);
@@ -369,21 +370,52 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
     setTrimStatus("");
     setTranscript("");
     setTranscribeStatus("");
+    setMicNotice("");
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         throw new Error("unsupported");
       }
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true },
-      });
-      streamRef.current = stream;
       const context = new AudioContext();
       audioCtxRef.current = context;
-      const source = context.createMediaStreamSource(stream);
       const analyser = context.createAnalyser();
       analyser.fftSize = 1024;
-      source.connect(analyser);
       analyserRef.current = analyser;
+      void context.resume().catch(() => undefined);
+
+      // A visitor can arrive on a machine with no microphone, or with the
+      // microphone blocked. Rather than dead-end them, capture a silent track
+      // and say plainly on the card that this take is silent.
+      let micStream: MediaStream | null = null;
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true },
+        });
+      } catch (cause) {
+        const name = (cause as { name?: string })?.name ?? "";
+        if (name === "NotAllowedError" || name === "SecurityError") {
+          setMicNotice(s["tool.mic.blocked"]);
+        } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+          setMicNotice(s["tool.mic.missing"]);
+        } else {
+          throw cause;
+        }
+      }
+
+      let stream: MediaStream;
+      if (micStream) {
+        const source = context.createMediaStreamSource(micStream);
+        source.connect(analyser);
+        stream = micStream;
+      } else {
+        const destination = context.createMediaStreamDestination();
+        const tone = context.createConstantSource();
+        tone.offset.value = 0;
+        tone.connect(analyser);
+        analyser.connect(destination);
+        tone.start();
+        stream = destination.stream;
+      }
+      streamRef.current = stream;
 
       const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
       const mimeType = types.find((type) => MediaRecorder.isTypeSupported(type));
@@ -842,6 +874,18 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
         ) : null}
       </div>
 
+      {phase === "recording" ? (
+        <p className="vr-note" data-storage-note>
+          {s["tool.storageWarning"]}
+        </p>
+      ) : null}
+
+      {micNotice ? (
+        <p className="vr-note vr-notice" data-tool-notice role="status">
+          {micNotice}
+        </p>
+      ) : null}
+
       <SampleTake s={s} />
 
       <p className="vr-note">
@@ -937,42 +981,56 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
               </button>
             </div>
           </div>
-          {phase === "recording" ? (
-            <p className="vr-note" data-storage-note>
-              {s["tool.storageWarning"]}
-            </p>
-          ) : null}
-
           <p className="vr-status" data-trim-status>
             {trimStatus || s["tool.trim.none"]}
           </p>
 
-          <div className="vr-row vr-row--between">
-            <div className="vr-select-wrap">
-              <label className="vr-label" htmlFor="vr-format">
-                {s["tool.format"]}
-              </label>
-              <select
-                id="vr-format"
-                className="vr-select"
-                data-tool-input="format" data-format
-                value={format}
-                onChange={(event) => setFormat(event.target.value)}
-              >
-                <option value="wav">WAV</option>
-                <option value="mp3">MP3</option>
-                <option value="webm">WebM</option>
-              </select>
-              <span className="vr-size">~{inKb(estimatedSize)}</span>
-            </div>
-            <button type="button" className="btn btn--secondary" data-action="export" disabled={exporting} onClick={() => void exportAudio()}>
-              {exporting ? s["tool.export.working"] : s["tool.export"]}
-            </button>
-          </div>
-          <p className="vr-status" data-export-status>
-            {exportStatus || s["tool.export.idle"]}
-          </p>
+        </div>
+      ) : null}
 
+      <div className="vr-row vr-row--between vr-export-row">
+        <div className="vr-select-wrap">
+          <label className="vr-label" htmlFor="vr-format">
+            {s["tool.format"]}
+          </label>
+          <select
+            id="vr-format"
+            className="vr-select"
+            data-tool-input="format" data-format
+            value={format}
+            onChange={(event) => setFormat(event.target.value)}
+          >
+            <option value="wav">WAV</option>
+            <option value="mp3">MP3</option>
+            <option value="webm">WebM</option>
+          </select>
+          <span className="vr-size" data-export-size>
+            {hasTake ? `~${inKb(estimatedSize)}` : null}
+          </span>
+        </div>
+        <button
+          type="button"
+          className="btn btn--secondary"
+          data-action="export"
+          disabled={exporting}
+          aria-disabled={!hasTake || exporting}
+          onClick={() => {
+            if (!hasTake) {
+              setExportStatus(s["tool.export.noTakeHint"]);
+              return;
+            }
+            void exportAudio();
+          }}
+        >
+          {exporting ? s["tool.export.working"] : hasTake ? s["tool.export"] : s["tool.export.noTakeLabel"]}
+        </button>
+      </div>
+      <p className="vr-status" data-export-status>
+        {exportStatus || s["tool.export.idle"]}
+      </p>
+
+      {hasTake ? (
+        <div className="vr-stack vr-stack--loose">
           <div className="vr-row vr-row--between">
             <p className="vr-label" style={{ margin: 0 }}>
               {s["tool.transcribe.label"]}

@@ -8,8 +8,8 @@ const EN: UiStrings = {
   // The recorder card
   "tool.title": "Voice recorder",
   "tool.localTag": "Stays on this device",
-  "tool.empty": "Press Start recording and the waveform appears here as you speak.",
-  "tool.permission": "Allow microphone access, then press Start recording.",
+  "tool.empty": "Press Start recording to begin.",
+  "tool.permission": "Allow microphone access when the browser asks.",
   "tool.start": "Start recording",
   "tool.stop": "Stop recording",
   "tool.pause": "Pause",
@@ -32,6 +32,10 @@ const EN: UiStrings = {
   "tool.export.failed": "The file could not be created. Export again, or choose another format.",
   "tool.export.noWebm": "This browser cannot write that format. Choose WAV or WebM and export again.",
   "tool.export.size": "Estimated size",
+  "tool.export.noTakeLabel": "Record a take first",
+  "tool.export.noTakeHint": "Record a take first, then export it.",
+  "tool.mic.missing": "No microphone was found on this device, so this take is silent. Connect a microphone and record again to capture your voice.",
+  "tool.mic.blocked": "Microphone access is blocked, so this take is silent. Allow the microphone in this site's browser settings, then record again.",
 
   // Transcription
   "tool.transcribe": "Transcribe",
@@ -62,7 +66,7 @@ const EN: UiStrings = {
   "tool.sample.load": "Play a sample take",
   "tool.sample.pause": "Pause the sample",
   "tool.sample.loading": "Loading the sample…",
-  "tool.sample.note": "A real recording, made by AlpOktem for Lingua Libre: three English sentences.",
+  "tool.sample.note": "A real recorded sample: three English sentences.",
   "tool.sample.source": "Source and licence (CC BY-SA 4.0)",
   "tool.error.sample": "The sample take could not be loaded.",
   "tool.error.sampleHint": "Check your connection and press Play a sample take again, or record your own take.",
@@ -105,8 +109,8 @@ const EN: UiStrings = {
   "tool.play.source": "What the player plays",
   "tool.trim.kept": "kept",
   "tool.consent": "Record only your own voice, or a voice you have permission to record.",
-  "tool.shortcuts": "Shortcuts: R records, Space pauses, S stops, E exports.",
-  "tool.beforeStart": "One take runs until you stop it, and it is held in this tab's memory. For a long session, record in parts of a few minutes each and export each part.",
+  "tool.shortcuts": "Keys: R record, Space pause, S stop, E export.",
+  "tool.beforeStart": "One take runs until you stop it. For a long session, record in parts and export each part.",
 };
 
 export function fill(template: string, values: Record<string, string | number>): string {

@@ -31,6 +31,7 @@ export default function CookiesPage(props: PageProps) {
           <div className="container">
             <h1>{text(content.h1)}</h1>
             <p className="lead">{renderInline(text(content.heroText), "cookies-lead")}</p>
+            <p className="vr-meta">Last updated <time dateTime="2026-11-28">28 November 2026</time>.</p>
           </div>
         </section>
 

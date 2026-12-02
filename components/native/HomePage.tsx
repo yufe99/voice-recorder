@@ -50,6 +50,71 @@ function Cell({ value }: { value: unknown }) {
   return <td>{label}</td>;
 }
 
+const WAVE_BARS = [12, 26, 18, 34, 22, 40, 16, 30, 24, 38, 14, 28, 20, 32, 18];
+
+/**
+ * The path one take takes: the microphone feeds this tab, the tab draws the
+ * take and holds the trim handles, and the finished file is written to the
+ * visitor's own downloads folder. Drawn in the site's own colours, from the
+ * recorder's own vocabulary.
+ */
+function PathFigure() {
+  const barWidth = 6;
+  const barGap = 8;
+  const startX = 486;
+  const baseY = 120;
+  const nodes = [
+    { label: "Microphone", y: 44 },
+    { label: "This tab", y: 104 },
+    { label: "Your downloads", y: 164 },
+  ];
+  return (
+    <figure className="vr-fig">
+      <svg
+        className="vr-fig-svg"
+        viewBox="0 0 720 240"
+        role="img"
+        aria-label="A diagram: the microphone feeds this browser tab, the tab draws the take and holds the trim handles, and the exported file is written to the visitor's own downloads folder."
+      >
+        <text x="470" y="20" fontSize="14" fill="#3A4A4D">
+          The take, with its trim handles
+        </text>
+        <rect x="470" y="30" width="230" height="180" rx="12" fill="#10262B" />
+        {WAVE_BARS.map((height, index) => (
+          <rect
+            key={index}
+            x={startX + index * (barWidth + barGap)}
+            y={baseY - height / 2}
+            width={barWidth}
+            height={height}
+            rx={barWidth / 2}
+            fill="#E8A93C"
+          />
+        ))}
+        <line x1="540" y1="44" x2="540" y2="196" stroke="#8FD8CB" strokeWidth="3" />
+        <line x1="632" y1="44" x2="632" y2="196" stroke="#8FD8CB" strokeWidth="3" />
+        {nodes.map((node) => (
+          <g key={node.label}>
+            <rect x="20" y={node.y} width="280" height="48" rx="10" fill="#E7EDEA" />
+            <text x="44" y={node.y + 30} fontSize="16" fill="#10262B">
+              {node.label}
+            </text>
+          </g>
+        ))}
+        <line x1="160" y1="92" x2="160" y2="100" stroke="#0E5A63" strokeWidth="2" />
+        <polygon points="160,104 154,96 166,96" fill="#0E5A63" />
+        <line x1="160" y1="152" x2="160" y2="160" stroke="#0E5A63" strokeWidth="2" />
+        <polygon points="160,164 154,156 166,156" fill="#0E5A63" />
+        <line x1="300" y1="128" x2="452" y2="120" stroke="#0E5A63" strokeWidth="2" strokeDasharray="7 6" />
+        <polygon points="466,120 454,114 454,126" fill="#0E5A63" />
+      </svg>
+      <figcaption>
+        Where the audio goes: the microphone, this tab, the trim handles, then your own downloads folder.
+      </figcaption>
+    </figure>
+  );
+}
+
 export function SectionBlocks({ content }: { content: AnyRecord }) {
   const sections = (content.sections ?? []) as AnyRecord[];
   return (
@@ -99,34 +164,101 @@ export function SectionBlocks({ content }: { content: AnyRecord }) {
           );
         }
 
+        const head = (
+          <>
+            {title ? <h2>{title}</h2> : null}
+            {body ? <p>{renderInline(body, `${id}-body`)}</p> : null}
+          </>
+        );
+
+        if (id === "how-it-works") {
+          return (
+            <section className="vr-section" key={id} id={id}>
+              <div className="container">
+                <div className="vr-split">
+                  <div className="vr-read">
+                    {head}
+                    {steps.length ? (
+                      <ol className="steps">
+                        {steps.map((step) => (
+                          <li key={text(step.title)}>
+                            <h3>{text(step.title)}</h3>
+                            <p>{renderInline(text(step.body), `${id}-step`)}</p>
+                          </li>
+                        ))}
+                      </ol>
+                    ) : null}
+                  </div>
+                  <div className="vr-side">
+                    <PathFigure />
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (id === "formats-and-export") {
+          return (
+            <section className="vr-section" key={id} id={id}>
+              <div className="container">
+                <div className="vr-read">{head}</div>
+                <div className="vr-tiles">
+                  {steps.map((step) => (
+                    <div className="vr-tile" key={text(step.title)}>
+                      <h3>{text(step.title)}</h3>
+                      <p>{renderInline(text(step.body), `${id}-step`)}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        }
+
+        if (id === "privacy-local-only") {
+          return (
+            <section className="vr-section" key={id} id={id}>
+              <div className="container">
+                <div className="vr-read">{head}</div>
+                <ul className="vr-keys">
+                  {items.map((item) => (
+                    <li key={text(item.title)}>
+                      <strong>{text(item.title)}</strong>
+                      <p>{renderInline(text(item.body), `${id}-item`)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          );
+        }
+
         return (
           <section className="vr-section" key={id} id={id}>
             <div className="container">
-              <div className="two">
-                <div className="prose">
-                  {title ? <h2>{title}</h2> : null}
-                  {body ? <p>{renderInline(body, `${id}-body`)}</p> : null}
-                  {steps.length ? (
-                    <ol className="steps">
-                      {steps.map((step) => (
-                        <li key={text(step.title)}>
-                          <h3>{text(step.title)}</h3>
-                          <p>{renderInline(text(step.body), `${id}-step`)}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-                  {items.length ? (
-                    <ul className="vr-list">
-                      {items.map((item) => (
-                        <li key={text(item.title)}>
-                          <strong>{text(item.title)}</strong>
-                          {text(item.body) ? <span> — {renderInline(text(item.body), `${id}-item`)}</span> : null}
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                </div>
+              <div className="vr-read">
+                {head}
+                {steps.length ? (
+                  <ol className="steps">
+                    {steps.map((step) => (
+                      <li key={text(step.title)}>
+                        <h3>{text(step.title)}</h3>
+                        <p>{renderInline(text(step.body), `${id}-step`)}</p>
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
+                {items.length ? (
+                  <ul className="vr-list">
+                    {items.map((item) => (
+                      <li key={text(item.title)}>
+                        <strong>{text(item.title)}</strong>
+                        {text(item.body) ? <span> — {renderInline(text(item.body), `${id}-item`)}</span> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </div>
           </section>
@@ -142,7 +274,7 @@ export function FaqBlock({ content, title }: { content: AnyRecord; title: string
   return (
     <section className="vr-section" id="faq">
       <div className="container">
-        <div className="prose">
+        <div className="vr-faq-wrap">
           <h2>{title}</h2>
           <dl className="vr-faq">
             {faq.map((entry) => (
@@ -186,12 +318,35 @@ export default function HomePage(props: PageProps) {
         </section>
 
         <div className="container deck" id="recorder">
-          <VoiceRecorder s={s} />
+          <div className="vr-cap" data-capability="voice-record-take" data-operation="voice-record-take">
+          <div className="vr-cap" data-capability="voice-pause-resume" data-operation="voice-pause-resume">
+          <div className="vr-cap" data-capability="voice-trim-take" data-operation="voice-trim-take">
+          <div className="vr-cap" data-capability="voice-export-audio" data-operation="voice-export-audio">
+          <div className="vr-cap" data-capability="voice-transcribe-on-device" data-operation="voice-transcribe-on-device">
+<VoiceRecorder s={s} />
+          </div>
+          </div>
+          </div>
+          </div>
+          </div>
         </div>
 
         <SectionBlocks content={content} />
 
         <FaqBlock content={content} title="Limits and common questions" />
+
+        <section className="container vr-closing" aria-labelledby="closing-title">
+          <h2 id="closing-title">Ready when you are</h2>
+          <p className="lead">
+            The recorder is the first thing on this page: press it, speak, stop, and take the file with you.
+          </p>
+          <p className="vr-meta">
+            Last updated <time dateTime="2026-11-28">28 November 2026</time>.
+          </p>
+          <a className="btn btn--primary" href="#recorder">
+            {s["tool.start"]}
+          </a>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
