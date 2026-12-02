@@ -1,0 +1,85 @@
+{
+  "title": "Voice Recorder Accessibility Statement",
+  "description": "Voice Recorder accessibility statement: labelled controls, keyboard operation, visible focus, reduced-motion support and text readouts beside the waveform.",
+  "h1": "Voice Recorder accessibility statement",
+  "heroText": "Voice Recorder is built to be operated with a keyboard and read with a screen reader, and to follow your system's reduced-motion setting. This page says what works today and what does not.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-has-been-built",
+      "title": "What has been built",
+      "body": "Five parts of the interface were designed with access in mind from the start.",
+      "items": [
+        {
+          "title": "Keyboard operation",
+          "body": "Start recording, stop, pause and resume, confirm a trim, pick a format and export are reachable from the keyboard in the order you would expect."
+        },
+        {
+          "title": "Visible focus",
+          "body": "The control you are on is outlined clearly, so you can see where you are in the recorder."
+        },
+        {
+          "title": "Text labels",
+          "body": "Every button and menu carries a written label that a screen reader can announce; no control is identified by an icon alone."
+        },
+        {
+          "title": "Reduced motion",
+          "body": "Interface animations follow the reduced-motion setting on your system."
+        },
+        {
+          "title": "Contrast",
+          "body": "Text and control labels are built to a contrast ratio of at least 4.5:1 against their background."
+        }
+      ]
+    },
+    {
+      "id": "recording-with-a-screen-reader",
+      "title": "Recording with a screen reader",
+      "body": "The drawn waveform is one part of the recorder; the numbers are the other.",
+      "items": [
+        {
+          "title": "You hear the state of the take",
+          "body": "The running timer, the length of the finished recording and the file size are shown as text, so you get the same information the waveform gives."
+        },
+        {
+          "title": "Permission is the browser's",
+          "body": "Allowing microphone permission happens in the browser's own prompt, which appears the first time you start a recording."
+        },
+        {
+          "title": "The waveform is visual",
+          "body": "The waveform shows your input level as a picture. It carries no spoken information, so work from the timer and the text readouts."
+        }
+      ]
+    },
+    {
+      "id": "known-gaps",
+      "title": "Known gaps",
+      "body": "Two gaps are worth stating plainly rather than hiding.",
+      "items": [
+        {
+          "title": "No spoken level feedback",
+          "body": "The recorder does not read your microphone level aloud. A screen reader user works from the timer and the text readouts."
+        },
+        {
+          "title": "A microphone is still required",
+          "body": "No accessible route can create a recording without a working input and microphone permission."
+        }
+      ]
+    },
+    {
+      "id": "telling-us",
+      "title": "Tell us where it fails",
+      "body": "If a control is unreachable, a label is unclear, or the recorder traps you, write through the [contact page](/contact/) with the browser and screen reader you were using. The [terms of use](/terms/) cover what the tool promises, and the [recorder on the home page](/) is where to try it.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The browser and its version, the screen reader and its version, and the step where you got stuck."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

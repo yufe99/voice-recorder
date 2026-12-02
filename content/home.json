@@ -1,0 +1,249 @@
+{
+  "title": "Voice Recorder — Record Voice Memos Online in Your Browser",
+  "description": "A free voice recorder that runs in your browser. Record with a live waveform, pause and resume, trim the ends, export MP3, WAV or WebM. No signup, no upload.",
+  "h1": "Voice Recorder: record, trim and export in your browser",
+  "heroText": "A free voice recorder that runs entirely in your browser. Press Start, allow the microphone, and a live waveform with a running timer shows what is being captured. Stop ends the take and gives you a playable file with its duration and file size.",
+  "ctas": [
+    {
+      "label": "Start recording",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what it costs",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Every step happens in the page in front of you, from the permission prompt to the downloaded file.",
+      "steps": [
+        {
+          "title": "Allow the microphone",
+          "body": "The browser asks once for microphone permission, then captures the built-in microphone through the [standard recording interface every major browser ships with](https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder)."
+        },
+        {
+          "title": "Watch the take",
+          "body": "A live waveform draws the level as you speak and a timer counts the seconds, so you can see where a passage starts."
+        },
+        {
+          "title": "Pause and resume",
+          "body": "Pause freezes the capture and Resume continues it in the same take, so one file holds several passages without a second recording."
+        },
+        {
+          "title": "Stop and check",
+          "body": "Stop ends the take. You get a playable recording with its duration and file size, and you can listen before you export."
+        },
+        {
+          "title": "Trim the silence",
+          "body": "In the waveform editor, drag the two handles to set where the take begins and ends, then Confirm trim keeps only what is between them."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-export",
+      "title": "Formats and export",
+      "body": "You pick the format at export time, and the file lands in your downloads folder.",
+      "steps": [
+        {
+          "title": "MP3",
+          "body": "MP3 is a compressed format, so a spoken note stays light to send and plays in almost any player."
+        },
+        {
+          "title": "WAV",
+          "body": "WAV keeps the audio uncompressed, which is the format to pick when you plan to edit the file in your own software later."
+        },
+        {
+          "title": "WebM",
+          "body": "WebM is the container the browser records in natively, with Opus audio inside."
+        },
+        {
+          "title": "Export",
+          "body": "Export writes the chosen file to your downloads folder, ready for you to rename, share or upload somewhere else yourself."
+        }
+      ]
+    },
+    {
+      "id": "privacy-local-only",
+      "title": "Your recording stays on your device",
+      "body": "Your recording stays on your device. The browser captures the microphone and writes the file to your own storage; the site only sends you the page.",
+      "items": [
+        {
+          "title": "Recording",
+          "body": "The microphone stream is captured by the browser itself. No audio bytes are sent to a Voice Recorder server, because the flow has no upload step."
+        },
+        {
+          "title": "Export",
+          "body": "Turning the take into the file you chose runs in your browser, so the result is written to your own storage and not to ours."
+        },
+        {
+          "title": "Transcription",
+          "body": "Transcribe runs a small speech-to-text model inside the browser. On-device transcription means the model downloads once, is cached on your device and the text appears beside the recording."
+        },
+        {
+          "title": "Policy",
+          "body": "The [privacy policy](/privacy/) and the [cookie notice](/cookies/) spell out what this site does and does not do with your data."
+        }
+      ]
+    },
+    {
+      "id": "browser-support",
+      "title": "Browser support matrix",
+      "body": "Every row was checked on 28 November 2026. Browsers can also recognise speech on the machine itself, and the [browser documentation on speech recognition](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API) explains that recognition can be kept on the user's device; Voice Recorder runs its own small model in the page instead, so the text appears next to your recording.",
+      "table": {
+        "caption": "What each browser capability is used for, and when it was last checked",
+        "columns": [
+          "Capability",
+          "What it does here",
+          "What to plan around"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Recording capture",
+              "The browser's standard recording interface has been widely available across browsers since April 2021.",
+              "A browser without that interface cannot record at all."
+            ],
+            "status": "working",
+            "recordKey": "browser-support-recording",
+            "evidenceRefs": [
+              "ev_094"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder"
+          },
+          {
+            "cells": [
+              "Microphone permission",
+              "The browser asks once for microphone permission and then hands the live stream to the page.",
+              "If you refuse, nothing can be recorded until you allow the microphone in the browser's site settings."
+            ],
+            "status": "working",
+            "recordKey": "browser-support-permission",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://site.example/"
+          },
+          {
+            "cells": [
+              "Transcription",
+              "Runs a small speech-to-text model inside the page; the model downloads once and is then cached on your device.",
+              "It works faster on your computer's graphics chip when the browser offers one, and on the processor otherwise."
+            ],
+            "status": "working",
+            "recordKey": "browser-support-transcription",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://site.example/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to sign up before I can record?",
+      "answer": "No. Voice Recorder has no signup step, no account and nothing to install: open the page, allow the microphone and record. There is no email field, no password and no confirmation to click before you press Start."
+    },
+    {
+      "question": "Can I use it as a voice message recorder for chat apps?",
+      "answer": "Yes. Record the message, trim the dead air at each end, export the file and send it from your phone or computer. It suits the short spoken notes you would otherwise type: a status update, a recap of a class, a first draft you want to hear yourself say."
+    },
+    {
+      "question": "Can I cut out a pause in the middle of a recording?",
+      "answer": "Only at the ends. The trim handles remove silence before the first word and after the last one, so you can tidy a take without touching what is in the middle. There is no multi-track editor here; the tool does one job, giving you a clean single clip."
+    },
+    {
+      "question": "Is the recorder usable with a keyboard only?",
+      "answer": "Yes. Start, stop, pause, resume, the trim handles, the format choice and the export button are all reachable by keyboard, and each one announces its state to a screen reader. The [accessibility statement](/accessibility/) lists what we test and what still needs work."
+    },
+    {
+      "question": "What if a recording sounds wrong or a feature is missing?",
+      "answer": "Tell us about it. Write through the [contact form](/contact/) with the browser you used, what you expected and what actually happened. Reports about a take that sounds wrong or a button that does nothing are the fastest way to get the tool fixed."
+    },
+    {
+      "question": "Is there a paid version of Voice Recorder?",
+      "answer": "No. Recording, pausing, trimming, export and transcription are free for every visitor, with no plan to buy and no card details to enter. The [pricing page](/pricing/) explains how the site is funded instead."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Voice Recorder",
+        "url": "https://site.example/",
+        "description": "A free voice recorder that records, trims and exports audio in the browser."
+      },
+      {
+        "@type": "Organization",
+        "name": "Voice Recorder",
+        "url": "https://site.example/",
+        "description": "An independent site run by its owner, publishing one free browser-based voice recorder."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Voice Recorder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any browser with microphone recording support, such as Chrome, Edge, Firefox or Safari",
+        "url": "https://site.example/",
+        "description": "Record voice memos in the browser: live waveform and timer, pause and resume, waveform trimming, export to MP3, WAV or WebM, and on-device transcription."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to sign up before I can record?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Voice Recorder has no signup step, no account and nothing to install: open the page, allow the microphone and record. There is no email field, no password and no confirmation to click before you press Start."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it as a voice message recorder for chat apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Record the message, trim the dead air at each end, export the file and send it from your phone or computer. It suits the short spoken notes you would otherwise type: a status update, a recap of a class, a first draft you want to hear yourself say."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cut out a pause in the middle of a recording?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only at the ends. The trim handles remove silence before the first word and after the last one, so you can tidy a take without touching what is in the middle. There is no multi-track editor here; the tool does one job, giving you a clean single clip."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the recorder usable with a keyboard only?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Start, stop, pause, resume, the trim handles, the format choice and the export button are all reachable by keyboard, and each one announces its state to a screen reader. The accessibility statement lists what we test and what still needs work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a recording sounds wrong or a feature is missing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tell us about it. Write through the contact form with the browser you used, what you expected and what actually happened. Reports about a take that sounds wrong or a button that does nothing are the fastest way to get the tool fixed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a paid version of Voice Recorder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Recording, pausing, trimming, export and transcription are free for every visitor, with no plan to buy and no card details to enter. The pricing page explains how the site is funded instead."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

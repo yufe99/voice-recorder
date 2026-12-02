@@ -1,0 +1,236 @@
+{
+  "title": "Voice Recorder Pricing — Free Forever, No Subscription",
+  "description": "Voice Recorder pricing: one free plan for every visitor. Record, pause and resume, trim, export MP3, WAV or WebM, transcribe on your device. No subscription.",
+  "h1": "Voice Recorder pricing: one free plan",
+  "heroText": "Voice Recorder is for students, freelancers and creators who need a spoken note today rather than a recording suite. One plan, open to everyone: read what it includes, then start recording.",
+  "ctas": [
+    {
+      "label": "Start recording",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "One plan, open to every visitor: students taking class notes, freelancers sending spoken updates and creators drafting a voice memo. There is no second tier and nothing to buy.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Everything the recorder does: a live waveform and timer while you speak, pause and resume inside one take, trimming the dead air at both ends, export as MP3, WAV or WebM, and transcription that runs on your own device."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What the plan includes",
+      "body": "Every capability of the free plan, with the one limit that comes with each of them.",
+      "table": {
+        "caption": "What the free plan gives, and what to plan around",
+        "columns": [
+          "Capability",
+          "What you get",
+          "What to plan around"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Recording",
+              "A live waveform and a running timer while you speak, in the browser tab.",
+              "The length of a take is limited by your device's memory and storage, not by a site quota."
+            ],
+            "status": "working",
+            "recordKey": "pricing-recording",
+            "evidenceRefs": [
+              "ev_094"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder"
+          },
+          {
+            "cells": [
+              "Pause and resume",
+              "Pause freezes the capture and Resume continues the same take.",
+              "A pause holds the tab open and the microphone reserved, so close it only when you are done."
+            ],
+            "status": "working",
+            "recordKey": "pricing-pause-resume",
+            "evidenceRefs": [
+              "ev_094"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/MediaRecorder"
+          },
+          {
+            "cells": [
+              "Trimming",
+              "Two handles on the waveform remove silence at the head and tail.",
+              "No multi-track editing: the middle of a take is left exactly as recorded."
+            ],
+            "status": "working",
+            "recordKey": "pricing-trimming",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://site.example/"
+          },
+          {
+            "cells": [
+              "Export",
+              "MP3, WAV and WebM files written to your downloads folder.",
+              "Encoding happens in your browser, so a very long take takes a moment before the file appears."
+            ],
+            "status": "working",
+            "recordKey": "pricing-export",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://site.example/"
+          },
+          {
+            "cells": [
+              "Transcription",
+              "Speech-to-text on your own device, using a small model.",
+              "The model downloads on first use, so it needs a connection once before it can work without one."
+            ],
+            "status": "working",
+            "recordKey": "pricing-transcription",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://site.example/"
+          },
+          {
+            "cells": [
+              "Account",
+              "Nothing to create.",
+              "There are no settings or history to return to, so every visit starts clean."
+            ],
+            "status": "working",
+            "recordKey": "pricing-account",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://site.example/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Questions about money, accounts and data",
+      "body": "Short answers about how this site is paid for and what it keeps. Nothing to pay, nothing to cancel, no card details stored."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How does a free recorder pay for itself?",
+      "answer": "The site earns from display ads on the content pages, from marked recommendation links for microphones and audio gear placed after a finished recording, and from microphone sponsorships. None of it sits inside the recording screen, so a take is never interrupted by an ad."
+    },
+    {
+      "question": "Do I need an account or a signup to record?",
+      "answer": "No. The recorder opens and records straight away. There is no account to create, no confirmation to click and no checkout anywhere on this site."
+    },
+    {
+      "question": "Can I cancel a subscription or get a refund?",
+      "answer": "There is no subscription and no charge, so there is nothing to cancel and nothing to refund. If a paid option is ever added, its price, renewal and refund terms will be published on this page before it launches."
+    },
+    {
+      "question": "Is there a limit on how long I can record or how many files keep?",
+      "answer": "The site sets no time limit and no file-count limit. The practical ceiling is your own device: memory while you record, and free space on your disk for the exported files."
+    },
+    {
+      "question": "Do you keep my recording or the transcript?",
+      "answer": "No. The audio and the text are handled in your browser and are not sent to our servers; the [privacy policy](/privacy/) sets out the details, and the [terms of use](/terms/) cover what you may do with what you record."
+    },
+    {
+      "question": "How do I report a problem with the recorder?",
+      "answer": "Write to us through the [contact form](/contact/) with the browser you used, what you expected and what happened. Every message reaches the person running the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Voice Recorder",
+        "url": "https://site.example/pricing/",
+        "isAccessibleForFree": true,
+        "description": "A free browser voice recorder: live waveform and timer, pause and resume, waveform trimming, export to MP3, WAV or WebM, and on-device transcription.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Voice Recorder"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does a free recorder pay for itself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The site earns from display ads on the content pages, from marked recommendation links for microphones and audio gear placed after a finished recording, and from microphone sponsorships. None of it sits inside the recording screen, so a take is never interrupted by an ad."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account or a signup to record?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The recorder opens and records straight away. There is no account to create, no confirmation to click and no checkout anywhere on this site."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I cancel a subscription or get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "There is no subscription and no charge, so there is nothing to cancel and nothing to refund. If a paid option is ever added, its price, renewal and refund terms will be published on this page before it launches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a limit on how long I can record or how many files keep?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The site sets no time limit and no file-count limit. The practical ceiling is your own device: memory while you record, and free space on your disk for the exported files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you keep my recording or the transcript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The audio and the text are handled in your browser and are not sent to our servers; the privacy policy sets out the details, and the terms of use cover what you may do with what you record."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report a problem with the recorder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Write to us through the contact form with the browser you used, what you expected and what happened. Every message reaches the person running the site."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Voice Recorder",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

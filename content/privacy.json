@@ -1,0 +1,109 @@
+{
+  "title": "Voice Recorder Privacy Policy — Data Stays on Your Device",
+  "description": "Voice Recorder privacy policy: how your recording, your microphone permission and the on-device transcription model are handled. No upload, no ads, no account.",
+  "h1": "Voice Recorder privacy policy",
+  "heroText": "Voice Recorder runs inside your browser and sends nothing to a server. The recording, the trim you apply, the file you export and the text the transcriber writes all stay on your own device.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-stays-on-your-device",
+      "title": "What stays on your device",
+      "body": "The recorder uses the browser's own recording and audio features, so no audio is uploaded.",
+      "items": [
+        {
+          "title": "The recording",
+          "body": "Captured from your microphone and held in the page while you work with it."
+        },
+        {
+          "title": "The trim",
+          "body": "Dragging the handles and confirming a trim changes the audio in the page, on your device."
+        },
+        {
+          "title": "The exported file",
+          "body": "Export encodes the recording in the browser, so export mp3, export wav and webm audio are all produced on your own machine."
+        },
+        {
+          "title": "The transcript",
+          "body": "On-device transcription runs a speech model inside the browser and writes the text next to the recording."
+        }
+      ]
+    },
+    {
+      "id": "microphone-permission",
+      "title": "Microphone permission",
+      "body": "Permission comes from your browser, and the site has no part in granting it.",
+      "items": [
+        {
+          "title": "What the prompt covers",
+          "body": "Allowing the microphone gives this site access to your input in that browser. Nothing is captured while the page is closed."
+        },
+        {
+          "title": "If you decline",
+          "body": "Recording cannot start. You can allow it later from the site settings in your browser, and withdraw it at any time."
+        },
+        {
+          "title": "Who processes the audio",
+          "body": "Only your own device touches the microphone signal; no audio is sent anywhere."
+        }
+      ]
+    },
+    {
+      "id": "what-leaves-your-device",
+      "title": "What leaves your device",
+      "body": "One thing travels over the network, and it is not your audio.",
+      "items": [
+        {
+          "title": "The speech model",
+          "body": "On-device transcription needs a model file. It downloads once, your browser caches it, and later uses read it from that cache."
+        }
+      ]
+    },
+    {
+      "id": "no-ads-no-accounts",
+      "title": "No ads, no accounts",
+      "body": "There is no signup step, because there is no account and nothing about you is kept on a server.",
+      "items": [
+        {
+          "title": "No ads",
+          "body": "No ads load on this site, so nothing interrupts an online voice recorder session."
+        },
+        {
+          "title": "No analytics",
+          "body": "No tracker or analytics script runs in the page, so a visit leaves no identifier behind."
+        },
+        {
+          "title": "Nothing to send",
+          "body": "The recorder never asks for an email address and cannot send mail."
+        }
+      ]
+    },
+    {
+      "id": "clearing-what-your-browser-keeps",
+      "title": "Clearing what your browser keeps",
+      "body": "Your browser, not the site, holds what is left over, and each piece has its own way out.",
+      "items": [
+        {
+          "title": "The cached model",
+          "body": "Clearing site data for this site removes the downloaded model; the next transcription fetches it again."
+        },
+        {
+          "title": "The microphone permission",
+          "body": "Removing the microphone in your browser's site settings ends access at once."
+        },
+        {
+          "title": "An open recording",
+          "body": "A take you have not exported lives in the open page and is gone when that page closes."
+        }
+      ]
+    },
+    {
+      "id": "privacy-requests",
+      "title": "Privacy requests",
+      "body": "To ask what this site holds, or to ask for something to be removed, write through the [contact page](/contact/). The [cookie notice](/cookies/) explains what your browser keeps, and the [terms of use](/terms/) set out what the tool promises."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

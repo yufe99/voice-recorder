@@ -1,0 +1,100 @@
+{
+  "title": "Voice Recorder Terms of Use — Rules for Recording",
+  "description": "Voice Recorder terms of use: an independent browser tool for recording your own voice, with no account, no sign-up and no upload of your audio.",
+  "h1": "Voice Recorder terms of use",
+  "heroText": "Voice Recorder is an independent browser tool for recording your own voice. These terms cover what the tool does, what you do with what you record, and what the site does not promise.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-this-service-is",
+      "title": "What this service is",
+      "body": "The short version, before the detail.",
+      "items": [
+        {
+          "title": "A free voice recorder in your browser",
+          "body": "Recording, pause and resume, the waveform editor and export all run on your own device, using your browser's own audio features."
+        },
+        {
+          "title": "No account",
+          "body": "There is no signup step and no account, so the tool is ready as soon as the page opens."
+        },
+        {
+          "title": "Independent",
+          "body": "Voice Recorder is not affiliated with, endorsed by, or sponsored by any browser maker, microphone maker or audio software vendor."
+        }
+      ]
+    },
+    {
+      "id": "your-responsibilities",
+      "title": "Your responsibilities",
+      "body": "Recording is easy; being allowed to record is your responsibility.",
+      "items": [
+        {
+          "title": "Only what you may record",
+          "body": "Get the other person's agreement before you press Start recording. The microphone permission your browser asks for is not their consent."
+        },
+        {
+          "title": "Lawful use",
+          "body": "Do not use the tool to harass anyone, to follow someone without their knowledge, or to capture material you have no right to keep."
+        },
+        {
+          "title": "Your exports",
+          "body": "Files you export are yours, and you are responsible for keeping them and for what you do with them."
+        }
+      ]
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as it is.",
+      "items": [
+        {
+          "title": "Formats and features can change",
+          "body": "The export formats and the transcription model depend on what your browser supports, and both may change over time."
+        },
+        {
+          "title": "No promise of a particular result",
+          "body": "Transcription is produced by a small speech model and can mishear names, accents and quiet passages."
+        },
+        {
+          "title": "Availability",
+          "body": "The site aims to be there when you need it, but it makes no promise about any given moment."
+        }
+      ]
+    },
+    {
+      "id": "limits-of-the-tool",
+      "title": "Limits of the tool",
+      "body": "Three limits follow directly from how it is built.",
+      "items": [
+        {
+          "title": "Your microphone",
+          "body": "If your system has no working input, or microphone permission is refused, there is nothing for the site to record."
+        },
+        {
+          "title": "Your browser",
+          "body": "Recording needs a current browser with microphone support, and enough room to hold the speech model."
+        },
+        {
+          "title": "Device storage",
+          "body": "Anything the browser writes to your device can be cleared by you or by the browser at any time."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-questions",
+      "title": "Changes and questions",
+      "body": "This page is updated when the tool changes; the last revision was 28 November 2026. The [privacy policy](/privacy/) covers how a recording is handled, and the [home page](/) lists the features as they are today.",
+      "items": [
+        {
+          "title": "Last updated",
+          "body": "28 November 2026."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T17:29:18.013Z",
+  "assets": {
+    "/images/device-storage.png": {
+      "path": "/images/device-storage.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "An open laptop and a smartphone displaying X logos on a wooden table beside a small black device.",
+      "subjectTags": [
+        "laptop",
+        "smartphone",
+        "devices",
+        "wooden table",
+        "storage"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:29:18.013Z",
+      "sourceEtag": "9172f1fa921f3cd44e0beebc9f58c0ec"
+    },
+    "/images/file-formats.png": {
+      "path": "/images/file-formats.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of orange and blue USB drives, cables, memory cards, and stacked drives beside a laptop and notebook.",
+      "subjectTags": [
+        "usb drives",
+        "cables",
+        "memory cards",
+        "laptop",
+        "data storage",
+        "desk"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "none",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:29:18.013Z",
+      "sourceEtag": "7ea7d84b6d116a3d43c1ee1bb7ed8c4c"
+    },
+    "/images/recorder-desk.png": {
+      "path": "/images/recorder-desk.png",
+      "width": 1860,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Dimly lit desk with a laptop, microphone, illuminated MIDI keyboard, notebook, plants, and figurines.",
+      "subjectTags": [
+        "desk",
+        "laptop",
+        "microphone",
+        "keyboard",
+        "notebook",
+        "night"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:29:18.013Z",
+      "sourceEtag": "490692072873f448d468c02d25ce406c"
+    },
+    "/images/speaking-to-laptop.png": {
+      "path": "/images/speaking-to-laptop.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman leaning toward a tabletop microphone beside a laptop in a bright office, with one hand raised.",
+      "subjectTags": [
+        "person",
+        "microphone",
+        "laptop",
+        "office",
+        "speaking",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 91,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T17:29:18.013Z",
+      "sourceEtag": "840704a440273e15a1902a31cc33550e"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T17:29:18.013Z"
+  }
+}

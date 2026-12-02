@@ -1,0 +1,1545 @@
+{
+  "title": "Voice Recorder — Record Voice Memos Online in Your Browser",
+  "description": "Record a voice memo in your browser, trim the start and end, and download MP3, WAV or WebM. No install, no sign-up, and the audio stays on your device.",
+  "brandName": "Voice Recorder",
+  "domain": "voice-recorder.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Voice Recorder — Record Voice Memos Online in Your Browser",
+      "description": "A free voice recorder that runs in your browser. Record with a live waveform, pause and resume, trim the ends, export MP3, WAV or WebM. No signup, no upload.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Home",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "11155f00657059a88141e669852fd2356e0e429f80818e692105e72d432ab3dc",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:861de90c5bab4be710cbdbd6d50119fa9472868a7e8f28fc5268875ec1c13648",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Voice Recorder Pricing — Free Forever, No Subscription",
+      "description": "Voice Recorder pricing: one free plan for every visitor. Record, pause and resume, trim, export MP3, WAV or WebM, transcribe on your device. No subscription.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "65cf877f2a44d14e24f19eefac731396c54adfb5111645693d985f2f2e6716e7",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:4d95706908a57ada89c601c37c4d75b5b8f5eda69cc2ff4f9ca99e48b7c9c166",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Voice Recorder — Get a Reply",
+      "description": "Contact Voice Recorder about a recording that looks wrong, a missing feature or a privacy request. The form on this page reaches the site's owner.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "42d5355f913defe585bf4a34a571a9dd007cf61b497582bec7e4c14d0ba763b5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e299f42ebad6c6fc874087bfd3335da03761ef0f4ff451097301ca1f4883f485",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Voice Recorder Privacy Policy — Data Stays on Your Device",
+      "description": "Voice Recorder privacy policy: how your recording, your microphone permission and the on-device transcription model are handled. No upload, no ads, no account.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "4d5f58efb04a338f5d6d5b837601416246a9a6cb6b081e526cb3d430834002d5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:49e04adf4ca6216a4844c2a4077ff61d5eef52614732a18e10e36e45b19cde17",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Voice Recorder Terms of Use — Rules for Recording",
+      "description": "Voice Recorder terms of use: an independent browser tool for recording your own voice, with no account, no sign-up and no upload of your audio.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3dbe7f525b2c549ecd1c98d14c800d785a96756a5ab0555e7dbdf86697c47263",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:34a90ea3466daa7d362119ab6a6de0cc700d492da8309b05c6533dacb8074e17",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Voice Recorder Cookie Notice — No Cookies Are Set",
+      "description": "Voice Recorder cookie notice: this site sets no cookies. The speech model is cached in your browser and microphone permission stays in your settings.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e3ac42ebddca7f12f3ceaacd407b5078a22436e8b0e7bcd3766cca9709b8e53a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:6601e6ba198a231ec4e30f3209e411d4a09028d5e6712c0f6a56e2fccb059cf6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/accessibility/",
+      "contentKey": "accessibility",
+      "title": "Voice Recorder Accessibility Statement",
+      "description": "Voice Recorder accessibility statement: labelled controls, keyboard operation, visible focus, reduced-motion support and text readouts beside the waveform.",
+      "index": true,
+      "canonical": "/accessibility/",
+      "navLabel": "Accessibility",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/accessibility/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "1abe4542f978aa2c09110e64b0079febf030545de0ee94df8f84065726aabb4a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:dea510947f6695e2a6b298182fa9491ae275ea6a203702951014ca2b28d527bd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Recorder",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#edefec",
+    "surface": "#f8f9f7",
+    "text": "#10262b",
+    "accent": "#0e5a63",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One console band on top of a light reading page: the recorde",
+    "navigationModel": "A flat teal header: the square mark and the wordmark on the",
+    "heroComposition": "A full-bleed duotoned photograph of the visitor's own desk c",
+    "radiusFamily": "small and machined: 6px on controls and table cells, 10px on",
+    "buttonGeometry": "flat rectangles, 44px tall, 6px corners, no shadow and no gr",
+    "surfaceTreatment": "flat fills only, each one tone step apart: the page is a pal",
+    "backgroundTexture": "none; the only recurring texture in the site is the waveform",
+    "dataDisplay": "the browser support matrix as a plain table with a rule unde",
+    "iconLanguage": "almost none: a triangle for play, two bars for pause, a fill",
+    "sectionSequence": [
+      "console-band-hero-picture-masthead-recorder-card",
+      "how-it-works-steps-beside-formats-and-export-steps",
+      "the-privacy-block-the-device-that-holds-the-take-then-four-items",
+      "the-browser-support-table",
+      "the-questions",
+      "footer"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the scope lane redraws the waveform at frame rate while the",
+      "the record light inside the Start control blinks once a seco",
+      "the finished take settles into the result region with a shor"
+    ],
+    "typeScale": 1.3,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#edefec",
+      "surface": "#f8f9f7",
+      "text": "#10262b",
+      "accent": "#0e5a63",
+      "secondary": "#e8a93c",
+      "gradient": {
+        "angle": 150,
+        "from": "#d2dddc",
+        "to": "#aac2c3"
+      },
+      "font": "'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "headingFont": "'Space Grotesk', 'Segoe UI', system-ui, sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "headline at display size in the band's ink, one lede beneath",
+      "tool": "one bounded light card; inside it the scope lane is a wide i",
+      "cards": "plain blocks on the ground, a heading and a line of text, no",
+      "table": "one rule under the header row and one under each row, the ca",
+      "footer": "ink band with the site's links in three groups and one line",
+      "faq": "questions in medium weight with the answers in body text, no"
+    },
+    "aestheticDirection": "faceplate and signal lane: a teal console faceplate, one ink",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.15,
+        "section": 1.5
+      },
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0.05,
+      "motion": {
+        "duration": 0.6,
+        "distance": 1.5,
+        "ease": "cubic-bezier(0.2,0,0,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The take never leaves your device.",
+      "lede": "Record, trim and export a voice memo in your browser, with no account, no upload and nothing to install."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "group",
+          "variant": "the console band: one teal field carrying the hero picture,",
+          "span": 12,
+          "children": [
+            {
+              "type": "media",
+              "variant": "full-bleed photograph, duotoned into the teal field, sitting",
+              "label": "the room behind the masthead"
+            },
+            {
+              "type": "hero",
+              "variant": "masthead: the display headline and one lede over the photogr",
+              "emphasis": "lead"
+            },
+            {
+              "type": "group",
+              "variant": "the recorder card: one bounded light surface holding the who",
+              "span": 12,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the scope lane with the live waveform, the elapsed timer, th",
+                  "capability": "voice-record-take"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the pause and stop row, present only while the capture is ru",
+                  "capability": "voice-pause-resume"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the waveform editor with its two handles and the Confirm tri",
+                  "capability": "voice-trim-take"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the format choice and the Export control, present only after",
+                  "capability": "voice-export-audio"
+                },
+                {
+                  "type": "tool",
+                  "variant": "the Transcribe control and the transcript beside the take, p",
+                  "capability": "voice-transcribe-on-device"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "variant": "two reading columns under the band",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the visitor at the desk, wide crop, caption below",
+                  "source": "how-it-works"
+                },
+                {
+                  "type": "steps",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "formats-and-export"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "variant": "the privacy block: the device that holds the take, then the",
+          "span": 12,
+          "children": [
+            {
+              "type": "media",
+              "variant": "the device on the desk that keeps the recording",
+              "source": "privacy-local-only"
+            },
+            {
+              "type": "cards",
+              "source": "privacy-local-only"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "table",
+              "source": "browser-support"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "span": 12,
+          "children": [
+            {
+              "type": "faq"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "group",
+            "variant": "the console band: one teal field carrying the hero picture,",
+            "span": 12,
+            "children": [
+              {
+                "type": "media",
+                "variant": "full-bleed photograph, duotoned into the teal field, sitting",
+                "label": "the room behind the masthead"
+              },
+              {
+                "type": "hero",
+                "variant": "masthead: the display headline and one lede over the photogr",
+                "emphasis": "lead"
+              },
+              {
+                "type": "group",
+                "variant": "the recorder card: one bounded light surface holding the who",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "the scope lane with the live waveform, the elapsed timer, th",
+                    "capability": "voice-record-take"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "the pause and stop row, present only while the capture is ru",
+                    "capability": "voice-pause-resume"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "the waveform editor with its two handles and the Confirm tri",
+                    "capability": "voice-trim-take"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "the format choice and the Export control, present only after",
+                    "capability": "voice-export-audio"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "the Transcribe control and the transcript beside the take, p",
+                    "capability": "voice-transcribe-on-device"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "two reading columns under the band",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "the visitor at the desk, wide crop, caption below",
+                    "source": "how-it-works"
+                  },
+                  {
+                    "type": "steps",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "source": "formats-and-export"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "the privacy block: the device that holds the take, then the",
+            "span": 12,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the device on the desk that keeps the recording",
+                "source": "privacy-local-only"
+              },
+              {
+                "type": "cards",
+                "source": "privacy-local-only"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "table",
+                "source": "browser-support"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "masthead on the teal field: the page name and one sentence,",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "one plan card, centred on the container: the word Free set a",
+                "source": "plans"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "table",
+                "source": "comparison"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "faq",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "masthead on the teal field: the page name and one sentence a",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "variant": "the form beside the guidance it answers",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-people-write-about"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-to-include"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-this-site-cannot-help-with"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "how-your-message-reaches-us"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "masthead: the page name and one sentence",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "variant": "the policy read as one column of short sections",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-stays-on-your-device"
+              },
+              {
+                "type": "prose",
+                "source": "microphone-permission"
+              },
+              {
+                "type": "prose",
+                "source": "what-leaves-your-device"
+              },
+              {
+                "type": "prose",
+                "source": "no-ads-no-accounts"
+              },
+              {
+                "type": "prose",
+                "source": "clearing-what-your-browser-keeps"
+              },
+              {
+                "type": "prose",
+                "source": "privacy-requests"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "masthead: the page name and one sentence",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "variant": "the terms read as one column of short sections",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-this-service-is"
+              },
+              {
+                "type": "prose",
+                "source": "your-responsibilities"
+              },
+              {
+                "type": "prose",
+                "source": "no-warranty"
+              },
+              {
+                "type": "prose",
+                "source": "limits-of-the-tool"
+              },
+              {
+                "type": "prose",
+                "source": "changes-and-questions"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "masthead: the page name and one sentence",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "variant": "the notice read as one column of short sections",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "source": "cookies-this-site-does-not-set"
+              },
+              {
+                "type": "prose",
+                "source": "what-your-browser-stores"
+              },
+              {
+                "type": "prose",
+                "source": "managing-stored-data"
+              },
+              {
+                "type": "prose",
+                "source": "cookie-questions"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/accessibility/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "masthead: the page name and one sentence",
+            "emphasis": "lead"
+          },
+          {
+            "type": "group",
+            "variant": "the statement read as one column of short sections",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-has-been-built"
+              },
+              {
+                "type": "prose",
+                "source": "recording-with-a-screen-reader"
+              },
+              {
+                "type": "prose",
+                "source": "known-gaps"
+              },
+              {
+                "type": "prose",
+                "source": "telling-us"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-message",
+      "title": "Contact message",
+      "summary": "The message written on the contact page is trimmed and its line breaks collapsed before the site hands it to the owner's inbox.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message and the reply address go to the site's own inbox and to no one else; they are not used for advertising.",
+      "inputs": [
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "The message as it will be sent"
+        }
+      ],
+      "states": {
+        "idle": "The form waits for a message.",
+        "working": "The message is being sent.",
+        "success": "A status line says the message was sent and that a reply comes by email.",
+        "error": "A status line says the message could not be sent and offers a way to try again.",
+        "empty": "The message field is empty and the send control is not ready."
+      },
+      "validation": [
+        {
+          "id": "message-required",
+          "rule": "The message field must not be empty.",
+          "message": "Write what happened before sending."
+        },
+        {
+          "id": "email-format",
+          "rule": "The reply address must look like an email address.",
+          "message": "Enter the address you want the reply sent to."
+        }
+      ],
+      "limits": {
+        "notes": "One subject per message, as the page states."
+      },
+      "telemetry": [
+        "contact-message-sent",
+        "contact-message-failed"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "voice-record-take",
+      "title": "Record a take",
+      "jtbd": "Press Start recording and the browser captures your microphone with MediaRecorder, drawing a live waveform and a running timer; Stop ends the take and shows a playable recording with its duration and file size.",
+      "inputs": [],
+      "output": {
+        "label": "The finished take",
+        "description": "A playable recording in the result region of the recorder card. The page renders the elapsed time as mm:ss in [data-timer], the waveform in the scope lane [data-scope], and the finished take's duratio"
+      },
+      "acceptance": [
+        {
+          "id": "record-a-take",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 1500
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-timer]",
+              "contains": "0:0"
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"stop\"]"
+            },
+            {
+              "do": "wait",
+              "ms": 400
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "0:"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-tool-output]",
+              "contains": "KB"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The microphone stream is captured by the browser's own MediaRecorder; no audio bytes are sent to the site's server, because the flow has no upload step."
+    },
+    {
+      "id": "voice-pause-resume",
+      "title": "Pause and resume one take",
+      "jtbd": "Pause freezes the capture and Resume continues it in the same take, so one file can hold several passages without a second recording.",
+      "inputs": [],
+      "output": {
+        "label": "One take in two passages",
+        "description": "The capture freezes and continues inside the same file. The pause control is one text button [data-action=\"pause\"] whose visible label and aria-label read 'Pause' while the capture runs and 'Resume' w"
+      },
+      "acceptance": [
+        {
+          "id": "pause-and-resume",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 900
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"pause\"]"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-action=\"pause\"]",
+              "contains": "Resume"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-action=\"pause\"]",
+              "attr": "aria-pressed",
+              "equals": "true"
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"pause\"]"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-action=\"pause\"]",
+              "contains": "Pause"
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"stop\"]"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Pausing and resuming happen inside the browser's recorder; the file is written to the visitor's own storage."
+    },
+    {
+      "id": "voice-trim-take",
+      "title": "Trim the ends of a take",
+      "jtbd": "Drag the handles on the recorded waveform to trim silence from the head and tail, then Confirm trim keeps only the region between them.",
+      "inputs": [],
+      "output": {
+        "label": "The trimmed take",
+        "description": "The kept region only. The two handles are buttons [data-handle=\"start\"] and [data-handle=\"end\"] on the waveform that move with the pointer and with the arrow keys, the control [data-action=\"confirm-tr"
+      },
+      "acceptance": [
+        {
+          "id": "trim-the-ends",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"stop\"]"
+            },
+            {
+              "do": "wait",
+              "ms": 400
+            },
+            {
+              "do": "click",
+              "target": "[data-handle=\"start\"]"
+            },
+            {
+              "do": "press",
+              "key": "ArrowRight"
+            },
+            {
+              "do": "press",
+              "key": "ArrowRight"
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"confirm-trim\"]"
+            },
+            {
+              "do": "wait",
+              "ms": 400
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-trim-status]",
+              "contains": "Trimmed"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Trimming re-cuts the buffer already held in the browser tab; nothing is uploaded and the original buffer is discarded when the page closes."
+    },
+    {
+      "id": "voice-export-audio",
+      "title": "Export the take as an audio file",
+      "jtbd": "Choose MP3, WAV or WebM and Export downloads the audio file to your device; the encoding runs in your browser, so the recording is never sent to a server.",
+      "inputs": [
+        {
+          "id": "format",
+          "kind": "select",
+          "label": "Export format",
+          "required": true,
+          "options": [
+            {
+              "value": "mp3",
+              "label": "MP3"
+            },
+            {
+              "value": "wav",
+              "label": "WAV"
+            },
+            {
+              "value": "webm",
+              "label": "WebM"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "The audio file on the visitor's device",
+        "description": "A file in the downloads folder in the chosen format, with a status line under the Export control [data-export-status] that says where it landed. The format choice is a select [data-format] and the Exp"
+      },
+      "acceptance": [
+        {
+          "id": "export-a-wav",
+          "given": {
+            "format": "wav"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 1400
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"stop\"]"
+            },
+            {
+              "do": "wait",
+              "ms": 400
+            },
+            {
+              "do": "select",
+              "target": "[data-format]",
+              "value": "wav"
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"export\"]"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-export-status]",
+              "contains": "downloads"
+            },
+            {
+              "do": "download",
+              "target": "[data-action=\"export\"]",
+              "minBytes": 10000,
+              "type": "wav",
+              "minSeconds": 1
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Encoding runs in the visitor's browser and the file is written by the browser to the visitor's own downloads folder."
+    },
+    {
+      "id": "voice-transcribe-on-device",
+      "title": "Transcribe the take on the visitor's own device",
+      "jtbd": "Transcribe runs the Whisper tiny model inside your browser (WebGPU when available, WebAssembly otherwise); the model downloads once, is cached on your device, and the text appears next to the recording.",
+      "inputs": [],
+      "output": {
+        "label": "The transcript beside the take",
+        "description": "The transcribed text in the transcript region [data-transcript], with a stage line [data-transcribe-status] that names what is running: the model download first ('Downloading the model'), then 'Transc"
+      },
+      "acceptance": [
+        {
+          "id": "transcribe-on-device",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"stop\"]"
+            },
+            {
+              "do": "wait",
+              "ms": 400
+            },
+            {
+              "do": "click",
+              "target": "[data-action=\"transcribe\"]"
+            },
+            {
+              "do": "wait",
+              "ms": 200
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-transcribe-status]",
+              "contains": "model"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The Whisper tiny model is fetched from the public model host and cached in the visitor's browser; the audio is transcribed on the visitor's own machine and is never sent to the site's server."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Press Start recording and the browser captures your microphone with MediaRecorder, drawing a live waveform and a running timer; Stop ends the take and shows a playable recording with its duration and file size.",
+      "Pause freezes the capture and Resume continues it in the same take, so one file can hold several passages without a second recording.",
+      "Drag the handles on the recorded waveform to trim silence from the head and tail, then Confirm trim keeps only the region between them.",
+      "Choose MP3, WAV or WebM and Export downloads the audio file to your device; the encoding runs in your browser, so the recording is never sent to a server.",
+      "Transcribe runs the Whisper tiny model inside your browser (WebGPU when available, WebAssembly otherwise); the model downloads once, is cached on your device, and the text appears next to the recording."
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "74535faf189c09d4315a70e3b6e1b18d20c3ce131e409edaf04bc5612441954b",
+  "assetPlan": [
+    {
+      "path": "/images/recorder-desk.png",
+      "subject": "a quiet desk at night with an open laptop, a desk microphone and a notebook",
+      "purpose": "",
+      "alt": "An open laptop on a dark desk with a desk microphone beside it, lit only by the screen.",
+      "source": "https://images.pexels.com/photos/35856512/pexels-photo-35856512.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/cozy-home-recording-studio-setup-with-midi-keyboard-35856512/",
+      "license": "pexels-license",
+      "attribution": "Lisa Fotios via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Full-bleed behind the masthead and cropped wide, then duotoned into the teal field so the display headline keeps its contrast; it never carries the tool and nev",
+      "shape": "wide band, full-bleed"
+    },
+    {
+      "path": "/images/speaking-to-laptop.png",
+      "subject": "a person speaking into a laptop's microphone at a desk",
+      "purpose": "",
+      "alt": "A person leaning towards a laptop microphone, mid-sentence, at a desk.",
+      "source": "https://images.pexels.com/photos/8369650/pexels-photo-8369650.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/woman-testing-the-microphone-8369650/",
+      "license": "pexels-license",
+      "attribution": "RDNE Stock project via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a wide figure above the steps, cropped to the hands and the face at the microphone, with the page's pale ground behind it and a small caption in muted ty",
+      "shape": "wide crop, 3:2",
+      "caption": "The whole loop happens in the tab: you allow the microphone once, talk, and the page draws what it hears."
+    },
+    {
+      "path": "/images/device-storage.png",
+      "subject": "a smartphone and a laptop lying on a wooden table, screen down, in daylight",
+      "purpose": "",
+      "alt": "A phone and a laptop lying closed on a wooden table in daylight.",
+      "source": "https://images.pexels.com/photos/19826624/pexels-photo-19826624.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/x-logo-on-apple-macbook-and-smartphone-on-desk-19826624/",
+      "license": "pexels-license",
+      "attribution": "Matias Mango via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "privacy-local-only",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set beside the privacy items as a calm daylight figure, cropped square-ish, with the page's pale ground around it and the caption in muted type below.",
+      "shape": "square crop",
+      "caption": "The take is held by the browser on the device in front of you, and it goes when you close the tab."
+    },
+    {
+      "path": "/images/file-formats.png",
+      "subject": "a small pile of USB flash drives and an audio cable on a desk beside a laptop",
+      "purpose": "",
+      "alt": "USB flash drives and a cable lying on a desk next to a laptop.",
+      "source": "https://images.pexels.com/photos/40813030/pexels-photo-40813030.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/modern-workspace-with-technology-accessories-40813030/",
+      "license": "pexels-license",
+      "attribution": "Jakub Zerdzicki via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "formats-and-export",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a small square figure at the head of the formats column, cropped tight on the objects in flat daylight, so the three format entries stay the text that ca",
+      "shape": "square crop",
+      "caption": "The format is your choice at export: MP3 to send, WAV to edit later, WebM straight from the browser."
+    },
+    {
+      "path": "/images/entities/browser-support-recording.svg",
+      "subject": "Recording capture",
+      "purpose": "",
+      "alt": "Recording capture",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "browser-support-recording",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/browser-support-permission.svg",
+      "subject": "Microphone permission",
+      "purpose": "",
+      "alt": "Microphone permission",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "browser-support-permission",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/browser-support-transcription.svg",
+      "subject": "Transcription",
+      "purpose": "",
+      "alt": "Transcription",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "browser-support-transcription",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-recording.svg",
+      "subject": "Recording",
+      "purpose": "",
+      "alt": "Recording",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-recording",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-pause-resume.svg",
+      "subject": "Pause and resume",
+      "purpose": "",
+      "alt": "Pause and resume",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-pause-resume",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-trimming.svg",
+      "subject": "Trimming",
+      "purpose": "",
+      "alt": "Trimming",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-trimming",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-export.svg",
+      "subject": "Export",
+      "purpose": "",
+      "alt": "Export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-transcription.svg",
+      "subject": "Transcription",
+      "purpose": "",
+      "alt": "Transcription",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-transcription",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-account.svg",
+      "subject": "Account",
+      "purpose": "",
+      "alt": "Account",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-account",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#EDEFEC;--surface:#F8F9F7;--surface-2:#E1E6E2;--text:#10262B;--muted:#4C666B;--accent:#0E5A63;--accent-deep:#0A464E;--accent-ink:#F4F8F7;--ink:#10262B;--on-ink:#E9F0EE;--gold:#E8A93C;--clip:#D8402F;--edge:#66797A;--line:#D3DAD6;--track:#C6D0CC;--radius:6px;--radius-lg:10px;--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--display:'Space Grotesk','Segoe UI',system-ui,sans-serif;--text-face:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--fs-body:17px;--fs-lead:20px;--fs-h3:22px;--fs-h2:29px;--fs-h1:clamp(38px,4.6vw,58px);--container:1200px;--measure:72ch;--dur:180ms;--ease:cubic-bezier(0.2,0,0,1)}\n*,*::before,*::after{box-sizing:border-box}\nhtml{font-size:100%;-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font-family:var(--text-face);font-size:var(--fs-body);line-height:1.55}\nh1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spacing:-0.015em;text-wrap:balance;margin:0}\np,li,figcaption{text-wrap:pretty;margin:0 0 var(--s3)}\na{color:inherit;text-decoration:underline;text-underline-offset:3px}\nimg{max-width:100%;display:block}\n.container{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.band{background:var(--accent);color:var(--accent-ink)}\n.prose{max-width:var(--measure)}\n.prose h2{margin:var(--s5) 0 var(--s3)}\n.prose h3{margin:var(--s4) 0 var(--s1);font-size:var(--fs-h3)}\n.lead{font-size:var(--fs-lead);max-width:60ch;color:var(--muted)}\n.band .lead{color:#DCE9E7}\n.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:44px;padding:0 20px;border:1px solid transparent;border-radius:var(--radius);font:600 16px/1 var(--text-face);cursor:pointer;text-decoration:none;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease)}\n.btn--primary{background:var(--accent);color:var(--accent-ink)}\n.btn--primary:hover{background:var(--accent-deep)}\n.btn--primary:active{background:var(--accent-deep);transform:translateY(1px)}\n.btn--secondary{background:transparent;color:var(--accent);border-color:var(--edge)}\n.btn--secondary:hover{border-width:2px;color:var(--accent-deep)}\n.btn--secondary:active{border-width:2px;color:var(--accent-deep)}\n.btn--quiet{background:transparent;color:var(--accent);border-color:transparent;text-decoration:underline;min-height:24px;padding:0}\n.btn--quiet:hover{text-decoration-thickness:2px}\n.btn[aria-disabled='true']{opacity:.55;cursor:not-allowed}\n:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n.band :focus-visible,.footer :focus-visible{outline-color:var(--gold)}\n.field{display:block;margin-bottom:var(--s4)}\n.field label{display:block;font-weight:600;margin-bottom:var(--s1)}\n.input,.select,.textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface);color:var(--text);font:inherit}\n.input:hover,.select:hover,.textarea:hover{border-color:var(--accent)}\n.input:focus,.select:focus,.textarea:focus{outline:2px solid var(--accent);outline-offset:1px}\n.input[aria-invalid='true'],.textarea[aria-invalid='true']{border-color:var(--clip)}\n.textarea{min-height:160px;resize:vertical}\n.select-wrap{position:relative;display:block}\n.select{appearance:none;-webkit-appearance:none;padding-right:40px}\n.select-wrap::after{content:'';position:absolute;right:14px;top:calc(50% - 5px);width:9px;height:9px;border-right:2px solid var(--edge);border-bottom:2px solid var(--edge);transform:rotate(45deg);pointer-events:none}\n.slider{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:var(--track);border-radius:2px}\n.slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:var(--accent);border:0;border-radius:2px}\n.slider::-moz-range-thumb{width:20px;height:20px;background:var(--accent);border:0;border-radius:2px}\n.slider:hover::-webkit-slider-thumb{width:24px;height:24px}\n.slider:focus-visible{outline:2px solid var(--accent);outline-offset:4px}\n.upload-area{border:1px dashed var(--edge);border-radius:var(--radius);padding:var(--s3);background:var(--surface)}\n.upload-area.is-dragover{border:2px solid var(--accent)}\n.upload-area.is-error{border:2px solid var(--clip)}\n.choose-file{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--edge);border-radius:var(--radius);background:var(--surface);color:var(--accent);font-weight:600;cursor:pointer}\n.choose-file:hover{border-width:2px;color:var(--accent-deep)}\n.card{background:var(--surface);border-radius:var(--radius-lg);padding:var(--s4)}\n.scope{background:var(--ink);border-radius:var(--radius);height:120px;position:relative;overflow:hidden}\n.scope canvas{width:100%;height:100%;display:block}\n.meter{display:flex;align-items:flex-end;gap:2px;height:28px}\n.meter span{width:4px;height:6px;background:var(--gold)}\n.meter .is-clip{background:var(--clip)}\n.table{width:100%;border-collapse:collapse;font-size:var(--fs-body)}\n.table caption{text-align:left;color:var(--muted);padding-bottom:var(--s2)}\n.table th,.table td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}\n.table th{border-bottom:2px solid var(--ink)}\n.footer{background:var(--ink);color:var(--on-ink);padding:var(--s5) 0}\n.footer a{color:var(--on-ink)}\n@media (max-width:900px){.table-wrap{overflow-x:auto}.scope{height:96px}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n \n.hero{position:relative;overflow:hidden;padding:clamp(28px,4vw,56px) 0 clamp(56px,7vw,96px)}\n.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);opacity:.5;mix-blend-mode:soft-light}\n.hero::after{content:'';position:absolute;inset:0;background:rgba(14,90,99,.82)}\n.hero-in{position:relative;z-index:1;max-width:820px}\n.hero h1{color:var(--accent-ink);font-size:var(--fs-h1);margin-bottom:var(--s3)}\n.hero .lede{font-size:var(--fs-lead);color:#DCE9E7;max-width:60ch;margin-bottom:var(--s4)}\n.hero-cta{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}\n.hero-cta .btn--quiet{color:var(--accent-ink);font-size:18px;min-height:32px}\n.deck{position:relative;z-index:2;margin-top:calc(-1 * clamp(40px,5vw,72px))}\n \n.site-head{background:var(--accent);color:var(--accent-ink);border-bottom:1px solid rgba(244,248,247,.22)}\n.head-in{display:flex;align-items:center;gap:var(--s4);min-height:64px}\n.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--accent-ink);font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-0.01em}\n.nav{display:flex;gap:var(--s3);margin-left:auto}\n.nav a{color:var(--accent-ink);text-decoration:none;font-size:16px;padding:6px 2px}\n.head-action{margin-left:var(--s3)}\n \n.scope{position:relative;height:132px;overflow:hidden}\n.scope svg{position:absolute;inset:0;width:100%;height:100%;display:block}\n.lane-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9FB6B8;font-size:15px}\n.lane-empty::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px dashed rgba(233,240,238,.28)}\n.lane-empty span{position:relative;background:var(--ink);padding:0 12px}\n.scope-readout{position:absolute;left:14px;top:10px;color:var(--on-ink);font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}\n.scope-tag{position:absolute;right:14px;top:12px;color:var(--gold);font-size:13px;display:none}\n.rec-light{position:absolute;left:52px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--clip);display:none}\n.meter{position:absolute;right:14px;bottom:12px;display:flex;align-items:flex-end;gap:3px;height:26px}\n.meter i,.meter span{width:5px;height:8px;background:rgba(233,240,238,.35);border-radius:1px}\n.meter i.on,.meter .on{background:var(--gold)}\n.meter i.clip,.meter .is-clip{background:var(--clip)}\n.meter-read{position:absolute;right:14px;bottom:44px;color:var(--on-ink);font-size:13px;font-variant-numeric:tabular-nums}\n.trim{position:absolute;top:0;bottom:0;width:12px;background:var(--gold);border-radius:3px}\n.trim::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:22px;background:#2A1B02;border-radius:1px}\n \n.controls{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s3);flex-wrap:wrap}\n.hint{color:var(--muted);font-size:15px;margin:var(--s2) 0 0}\n.player{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s3);flex-wrap:wrap}\n.play{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--surface);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}\n.play:hover{border-width:2px;color:var(--accent-deep)}\n.row2{display:flex;gap:var(--s3);align-items:center;margin-top:var(--s3);flex-wrap:wrap}\n.rec-error{display:none;align-items:center;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s3)}\n.error-line{color:#A32C1D;font-weight:600;margin:0;flex:1 1 320px}\n \n.steps{counter-reset:s;list-style:none;padding:0;margin:0}\n.steps li{position:relative;padding-left:44px;margin-bottom:var(--s4)}\n.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:15px;font-weight:600}\n.two{display:grid;grid-template-columns:minmax(0,72ch) minmax(0,1fr);gap:var(--s5);align-items:start}\n.foot-in{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--s4)}\n@media (max-width:900px){.two{grid-template-columns:1fr;gap:var(--s4)}.foot-in{grid-template-columns:1fr 1fr}.scope{height:112px}}\n@media (max-width:600px){.nav a[data-hide]{display:none}.head-in{gap:var(--s2)}.hero h1{font-size:32px}.card{padding:var(--s3)}.foot-in{grid-template-columns:1fr}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "contact-message",
+      "voice-record-take",
+      "voice-pause-resume",
+      "voice-trim-take",
+      "voice-export-audio",
+      "voice-transcribe-on-device"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/recorder-desk.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Voice Recorder",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Get in touch",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Trust and legal",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of use",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie notice",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Accessibility",
+          "href": "/accessibility/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Voice Recorder is an independent site run by its owner. It is not affiliated with, endorsed by or sponsored by any browser or microphone maker, and recordings made with it are never uploaded."
+}

@@ -1,0 +1,89 @@
+{
+  "title": "Voice Recorder Cookie Notice — No Cookies Are Set",
+  "description": "Voice Recorder cookie notice: this site sets no cookies. The speech model is cached in your browser and microphone permission stays in your settings.",
+  "h1": "Voice Recorder cookies notice",
+  "heroText": "This site sets no cookies of its own. The recorder keeps the speech model in your browser's cache and the microphone permission in your browser's settings, and both are under your control.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-this-site-does-not-set",
+      "title": "Cookies this site does not set",
+      "body": "There is no cookie here for us to read.",
+      "items": [
+        {
+          "title": "No ad cookies",
+          "body": "No ad network or ad exchange loads on any page of this site."
+        },
+        {
+          "title": "No analytics cookies",
+          "body": "No analytics or tracking script runs in the page, so a visit leaves no identifier behind."
+        },
+        {
+          "title": "No sign-in cookie",
+          "body": "There is no account system, so no session cookie is ever set."
+        },
+        {
+          "title": "Cookies set by other sites",
+          "body": "A page on another site can embed this one and keep its own cookies. Those belong to that site, not to this one."
+        }
+      ]
+    },
+    {
+      "id": "what-your-browser-stores",
+      "title": "What your browser stores instead",
+      "body": "Three things live in your browser rather than on a server, and none of them is a cookie set by this site.",
+      "items": [
+        {
+          "title": "The speech model cache",
+          "body": "On-device transcription downloads a model file once, and the browser caches it so later uses do not download it again."
+        },
+        {
+          "title": "Microphone permission",
+          "body": "The browser remembers that you allowed the microphone. The site does not store that decision itself."
+        },
+        {
+          "title": "The recording in the page",
+          "body": "Audio you have not exported is held in the open page and goes when the page closes."
+        }
+      ]
+    },
+    {
+      "id": "managing-stored-data",
+      "title": "Managing what is stored",
+      "body": "Your browser settings are the control panel, and each item has its own switch.",
+      "items": [
+        {
+          "title": "Clear site data",
+          "body": "Clearing this site's data removes the cached model file."
+        },
+        {
+          "title": "Revoke the microphone",
+          "body": "Removing the permission from your browser's site settings ends microphone access immediately."
+        },
+        {
+          "title": "Private windows",
+          "body": "A private window may discard the cached model and the permission as soon as you close it."
+        },
+        {
+          "title": "Nothing to accept",
+          "body": "There is no cookie banner to accept and no tracker to refuse, because neither exists here."
+        }
+      ]
+    },
+    {
+      "id": "cookie-questions",
+      "title": "Questions about this notice",
+      "body": "The [privacy policy](/privacy/) sets out how a recording is handled, and the [recorder on the home page](/) is where all of this happens. Anything this notice does not cover, ask through the [contact page](/contact/).",
+      "items": [
+        {
+          "title": "What a visit records",
+          "body": "A visit leaves no identifier behind, so there is nothing on the site for us to look up afterwards."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

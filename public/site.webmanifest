@@ -1,0 +1,16 @@
+{
+  "name": "Voice Recorder",
+  "short_name": "Voice Recorder",
+  "description": "Record a voice memo in your browser, trim the start and end, and download MP3, WAV or WebM. No install, no sign-up, and the audio stays on your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#edefec",
+  "theme_color": "#edefec",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

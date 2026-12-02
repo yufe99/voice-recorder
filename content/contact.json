@@ -1,0 +1,107 @@
+{
+  "title": "Contact Voice Recorder — Get a Reply",
+  "description": "Contact Voice Recorder about a recording that looks wrong, a missing feature or a privacy request. The form on this page reaches the site's owner.",
+  "h1": "Contact Voice Recorder",
+  "heroText": "The form on this page reaches the person who runs Voice Recorder, an online voice recorder that records and trims in your browser. Say what you were recording, what happened, and what you expected instead.",
+  "ctas": [
+    {
+      "label": "Open the recorder",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-people-write-about",
+      "title": "What people write about",
+      "body": "Five kinds of message arrive here most often. Name the one that is yours, and it can usually be answered in a single round.",
+      "items": [
+        {
+          "title": "A recording that comes out wrong",
+          "body": "The online voice recorder captured silence, clipped the start, or stopped early. Describe what you expected to hear instead."
+        },
+        {
+          "title": "A trim recording that cut the wrong part",
+          "body": "The handles on the waveform were not where you wanted them, or confirming the trim removed a passage you meant to keep."
+        },
+        {
+          "title": "A microphone permission problem",
+          "body": "The browser never asks, the prompt stays stuck, or recording fails even after you allowed it. Name the browser and the device; the [accessibility statement](/accessibility/) lists how the recorder behaves with assistive tools."
+        },
+        {
+          "title": "A feature the tool does not have",
+          "body": "A format, an effect, or a step you need and cannot find. Describe the job you were trying to finish."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "You want to know what this site holds, or you want something removed. Say which data you mean; the [privacy policy](/privacy/) covers the handling in detail."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A short message with these details usually answers the question without a second exchange.",
+      "items": [
+        {
+          "title": "The input you gave",
+          "body": "The passage you recorded, the trim you set, or the format you chose."
+        },
+        {
+          "title": "The result you got",
+          "body": "What appeared on screen: the error text, the file size, the transcript, the download that never started."
+        },
+        {
+          "title": "What you expected",
+          "body": "The outcome that would have told you the tool did its job."
+        },
+        {
+          "title": "Your setup",
+          "body": "The browser, the operating system, and whether it still happens in a fresh tab."
+        },
+        {
+          "title": "A screenshot, if you have one",
+          "body": "A picture of the error often settles the cause faster than a description."
+        }
+      ]
+    },
+    {
+      "id": "what-this-site-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "Two things sit outside what Voice Recorder can take on.",
+      "items": [
+        {
+          "title": "Recovering audio",
+          "body": "The recording lives on your device, so a take you never exported cannot be recovered from here."
+        },
+        {
+          "title": "Advice on recording other people",
+          "body": "Questions about the law or the ethics of recording someone else are not something this tool advises on."
+        }
+      ]
+    },
+    {
+      "id": "how-your-message-reaches-us",
+      "title": "How your message reaches us",
+      "body": "The form on this page is the one channel that reaches the site's owner, and it needs no account. The [terms of use](/terms/) set out what the tool does and does not promise.",
+      "items": [
+        {
+          "title": "One subject per message",
+          "body": "Please keep each request in its own message, so a reply cannot be mixed up with another thread."
+        },
+        {
+          "title": "A reply by email",
+          "body": "Every message is answered from the site's own inbox, at the address you wrote from."
+        },
+        {
+          "title": "No files to send",
+          "body": "There is no need to attach audio; a description of what you did and saw is usually enough."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage"
+  }
+}

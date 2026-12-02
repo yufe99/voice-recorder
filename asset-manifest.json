@@ -1,0 +1,19 @@
+{
+  "available": [
+    "/images/device-storage.png",
+    "/images/file-formats.png",
+    "/images/recorder-desk.png",
+    "/images/speaking-to-laptop.png",
+    "/images/vision-manifest.json",
+    "/images/entities/browser-support-recording.svg",
+    "/images/entities/browser-support-permission.svg",
+    "/images/entities/browser-support-transcription.svg",
+    "/images/entities/pricing-recording.svg",
+    "/images/entities/pricing-pause-resume.svg",
+    "/images/entities/pricing-trimming.svg",
+    "/images/entities/pricing-export.svg",
+    "/images/entities/pricing-transcription.svg",
+    "/images/entities/pricing-account.svg"
+  ],
+  "missing": []
+}
