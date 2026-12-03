@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { getPhase, publishPhase, subscribePhase } from "../../lib/recorder-state";
 import SampleTake from "./SampleTake";
 import { fill } from "../../lib/ui-strings";
 
@@ -213,7 +214,21 @@ async function clearDrafts(): Promise<void> {
 }
 
 export default function VoiceRecorder({ s }: VoiceRecorderProps) {
-  const [phase, setPhase] = useState<Phase>("idle");
+  const [phase, setPhaseState] = useState<Phase>("idle");
+  const [transcribeFailed, setTranscribeFailed] = useState(false);
+  const toolState = useSyncExternalStore(subscribePhase, getPhase, getPhase);
+  const publish = useCallback((value: string) => {
+    publishPhase(value as Parameters<typeof publishPhase>[0]);
+  }, []);
+  const setPhase = useCallback((next: Phase) => {
+    setPhaseState(next);
+    publish(next === "ready" ? "success" : next);
+  }, [publish]);
+  useEffect(() => {
+    document.querySelectorAll<HTMLElement>("[data-capability]").forEach((el) => {
+      el.setAttribute("data-state", toolState);
+    });
+  }, [toolState]);
   const [micNotice, setMicNotice] = useState("");
   const [elapsed, setElapsed] = useState(0);
   const [hasTake, setHasTake] = useState(false);
@@ -387,6 +402,7 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
       // and say plainly on the card that this take is silent.
       let micStream: MediaStream | null = null;
       try {
+        publish("requesting");
         micStream = await navigator.mediaDevices.getUserMedia({
           audio: { echoCancellation: true, noiseSuppression: true },
         });
@@ -455,12 +471,14 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
           setError(s["tool.error.decode"]);
           setErrorHint(s["tool.error.decodeHint"]);
           setPhase("idle");
+          publish("error");
         }
       };
       recorder.onerror = () => {
         setError(s["tool.error.record"]);
         setErrorHint(s["tool.error.recordHint"]);
         setPhase("idle");
+        publish("error");
       };
       mediaRecorderRef.current = recorder;
       recorder.start(250);
@@ -594,6 +612,7 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
     trimRef.current = { start, end };
     setTrimApplied(true);
     setTrimStatus(`${s["tool.trim.trimmed"]} ${clock(start)} - ${clock(end)} (${clock(end - start)} kept)`);
+    publish("success");
   }, [duration, s, trimEnd, trimStart]);
 
   const undoTrim = useCallback(() => {
@@ -608,6 +627,7 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
     const take = takeRef.current;
     if (!take || exporting) return;
     setExporting(true);
+    publish("processing");
     setExportStatus(s["tool.export.working"]);
     try {
       let blob: Blob;
@@ -634,12 +654,15 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 4000);
       setExportStatus(fill(s["tool.export.ready"], { format: exportLabel, size: inKb(blob.size) }));
+        publish("success");
     } catch (cause) {
       const message = (cause as { message?: string })?.message ?? "";
       if (message === "no-webm") {
         setExportStatus(s["tool.export.noWebm"]);
+        publish("error");
       } else {
         setExportStatus(s["tool.export.failed"]);
+        publish("error");
       }
     } finally {
       setExporting(false);
@@ -653,6 +676,7 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
       return;
     }
     setTranscribing(true);
+    publish("processing");
     setTranscribeStatus(s["tool.transcribe.loadingModel"]);
     setTranscript("");
     try {
@@ -672,10 +696,12 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
       const pcm = resampleTo16k(mixdown(take.buffer, region.start, region.end), take.buffer.sampleRate);
       const result = (await asr(pcm, { chunk_length_s: 30, stride_length_s: 5 })) as { text?: string };
       setTranscript((result.text ?? "").trim());
+      publish("success");
       setTranscribeStatus(s["tool.transcribe.done"]);
     } catch (cause) {
-      const message = (cause as { message?: string })?.message ?? "";
-      setTranscribeStatus(`${s["tool.transcribe.failed"]} ${message}`.trim());
+      setTranscribeStatus(s["tool.transcribe.failedReason"]);
+      setTranscribeFailed(true);
+      publish("error");
     } finally {
       setTranscribing(false);
     }
@@ -768,7 +794,7 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
   const meterBars = 14;
 
   return (
-    <div className="card vr-card" data-tool="voice-recorder" data-operation="tool-spec" data-instrument="voice-recorder" data-state={phase} data-capability="voice-record-take voice-pause-resume voice-trim-take voice-export-audio voice-transcribe-on-device">
+    <div className="card vr-card" data-tool="voice-recorder" data-operation="tool-spec" data-instrument="voice-recorder" data-state={toolState} data-capability="voice-record-take voice-pause-resume voice-trim-take voice-export-audio voice-transcribe-on-device">
       <div className="vr-card-head">
         <h2 className="vr-card-title" id="recorder-title">
           {s["tool.title"]}
@@ -1017,6 +1043,7 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
           onClick={() => {
             if (!hasTake) {
               setExportStatus(s["tool.export.noTakeHint"]);
+              publish("error");
               return;
             }
             void exportAudio();
@@ -1031,6 +1058,7 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
 
       {hasTake ? (
         <div className="vr-stack vr-stack--loose">
+          <p className="vr-size">{s["tool.transcribe.modelSize"]}</p>
           <div className="vr-row vr-row--between">
             <p className="vr-label" style={{ margin: 0 }}>
               {s["tool.transcribe.label"]}
@@ -1042,6 +1070,18 @@ export default function VoiceRecorder({ s }: VoiceRecorderProps) {
           <p className="vr-status" data-transcribe-status>
             {transcribeStatus || s["tool.transcribe.idle"]}
           </p>
+          {transcribeFailed ? (
+            <div className="vr-row">
+              <button
+                type="button"
+                className="btn btn--secondary"
+                data-action="transcribe-retry"
+                onClick={() => void transcribe()}
+              >
+                {s["tool.transcribe.retry"]}
+              </button>
+            </div>
+          ) : null}
           {transcript ? (
             <>
               <textarea className="vr-transcript" data-transcript value={transcript} onChange={(event) => setTranscript(event.target.value)} aria-label={s["tool.transcript.label"]} />

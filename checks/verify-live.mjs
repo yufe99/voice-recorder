@@ -74,7 +74,7 @@ async function runCore(context, label, width, height) {
   const page = await openPage(context, URL_BASE + "/");
   await page.setViewportSize({ width, height });
 
-  const state = await page.getAttribute('[data-tool="voice-recorder"]', "data-state");
+  const state = await page.getAttribute('[data-capability="voice-record-take"]', "data-state");
   note(`${label}:tool-ready`, state === "idle", `initial state ${state}`);
 
   // record
@@ -88,7 +88,7 @@ async function runCore(context, label, width, height) {
   }
   if (recorded) {
     note(`${label}:record`, /^\d+:\d\d$/.test(timer) && timer !== "0:00", `timer after 2.5s: ${timer}`);
-    const phase = await page.getAttribute('[data-tool="voice-recorder"]', "data-state");
+    const phase = await page.getAttribute('[data-capability="voice-record-take"]', "data-state");
     note(`${label}:recording-state`, phase === "recording" || phase === "paused", `state ${phase}`);
 
     // pause / resume
@@ -172,7 +172,7 @@ async function runCore(context, label, width, height) {
     if ((await clear.count()) > 0) {
       await clear.click();
       await page.waitForTimeout(600);
-      const stateAfter = await page.getAttribute('[data-tool="voice-recorder"]', "data-state");
+      const stateAfter = await page.getAttribute('[data-capability="voice-record-take"]', "data-state");
       note(`${label}:clear-local`, stateAfter === "idle", `state after clear: ${stateAfter}`);
     }
   }

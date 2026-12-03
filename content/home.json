@@ -59,6 +59,10 @@
         {
           "title": "Export",
           "body": "Export writes the chosen file to your downloads folder, ready for you to rename, share or upload somewhere else yourself. The recorder shows the format and the estimated size before you press it."
+        },
+        {
+          "title": "Sample rate and bit depth",
+          "body": "WAV is written as 16-bit PCM at the sample rate your microphone gives, usually 44.1 kHz. MP3 is mono at 128 kbps from that same stream. WebM keeps Opus audio in the container the browser records in, so its numbers come from the browser."
         }
       ]
     },

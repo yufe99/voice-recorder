@@ -151,7 +151,7 @@ export function SectionBlocks({ content }: { content: AnyRecord }) {
                     <tbody>
                       {rows.map((row, rowIndex) => (
                         <tr key={rowIndex}>
-                          {Object.values(row).map((value, cellIndex) => (
+                          {((row.cells as unknown[] | undefined) ?? []).map((value, cellIndex) => (
                             <Cell key={cellIndex} value={value} />
                           ))}
                         </tr>
@@ -318,11 +318,11 @@ export default function HomePage(props: PageProps) {
         </section>
 
         <div className="container deck" id="recorder">
-          <div className="vr-cap" data-capability="voice-record-take" data-operation="voice-record-take">
-          <div className="vr-cap" data-capability="voice-pause-resume" data-operation="voice-pause-resume">
-          <div className="vr-cap" data-capability="voice-trim-take" data-operation="voice-trim-take">
-          <div className="vr-cap" data-capability="voice-export-audio" data-operation="voice-export-audio">
-          <div className="vr-cap" data-capability="voice-transcribe-on-device" data-operation="voice-transcribe-on-device">
+          <div className="vr-cap" data-capability="voice-record-take" data-operation="voice-record-take" data-state="idle">
+          <div className="vr-cap" data-capability="voice-pause-resume" data-operation="voice-pause-resume" data-state="idle">
+          <div className="vr-cap" data-capability="voice-trim-take" data-operation="voice-trim-take" data-state="idle">
+          <div className="vr-cap" data-capability="voice-export-audio" data-operation="voice-export-audio" data-state="idle">
+          <div className="vr-cap" data-capability="voice-transcribe-on-device" data-operation="voice-transcribe-on-device" data-state="idle">
 <VoiceRecorder s={s} />
           </div>
           </div>

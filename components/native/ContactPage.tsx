@@ -1,3 +1,4 @@
+import ContactForm from "./ContactForm";
 import { SiteFooter, SiteHeader, type ChromeConfig } from "../site/SiteChrome";
 import { CheckItems, PageToc, PlainItems } from "../site/page-parts";
 import { renderInline, text, type AnyRecord } from "../site/content-blocks";
@@ -36,44 +37,7 @@ export default function ContactPage(props: PageProps) {
 
         <section className="container vr-contact-grid">
           <div className="vr-contact-form-col">
-            <form className="vr-form" data-shipsite-contact method="post" action="/api/_site/contact">
-              <div className="field">
-                <label htmlFor="contact-name">Your name</label>
-                <input
-                  className="input"
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="contact-email">Email address</label>
-                <input
-                  className="input"
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                />
-              </div>
-              <div className="field">
-                <label htmlFor="contact-message">Your message</label>
-                <textarea
-                  className="textarea"
-                  id="contact-message"
-                  name="message"
-                  rows={7}
-                  required
-                />
-              </div>
-              <button className="btn btn--primary" type="submit">
-                Send message
-              </button>
-              <p className="vr-form-status" data-shipsite-status role="status" aria-live="polite" />
-            </form>
+            <ContactForm />
             <p className="vr-form-note">
               The form posts to this site&apos;s own Worker and the message is stored in its own
               database. Nothing you type here is sent anywhere else.

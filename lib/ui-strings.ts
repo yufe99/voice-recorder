@@ -49,6 +49,10 @@ const EN: UiStrings = {
   "tool.transcribe.failed": "The transcript could not be produced.",
   "tool.transcribe.noTake": "Record a take first, then transcribe it.",
   "tool.transcribe.copy": "Copy transcript",
+  "tool.transcribe.modelSize": "The speech model is about 40 MB. It downloads once, then stays in this browser.",
+  "tool.transcribe.modelDownload": "Downloading the speech model ({percent}%, about 40 MB). It stays in this browser, so the next take is quicker.",
+  "tool.transcribe.failedReason": "The speech model could not be loaded, so this take was not transcribed. Check your connection and try again.",
+  "tool.transcribe.retry": "Try transcription again",
   "tool.transcript.label": "Transcript",
 
   // Trim

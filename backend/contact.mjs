@@ -47,21 +47,87 @@ async function countRecent(db, ip) {
   return row && typeof row.n === "number" ? row.n : 0;
 }
 
+// The contact form posts either JSON (the contract shape) or the
+// form-encoded body a plain HTML form sends. Both are read here so one
+// endpoint accepts one visitor's message however the page sent it.
+function formFields(raw) {
+  const out = {};
+  for (const [key, value] of new URLSearchParams(raw).entries()) {
+    if (typeof value === "string") out[key] = value;
+  }
+  return out;
+}
+
+function multipartFields(raw, contentType) {
+  const match = /boundary=(?:"([^"]+)"|([^;]+))/i.exec(contentType || "");
+  const boundary = match ? (match[1] || match[2] || "").trim() : "";
+  if (!boundary) return null;
+  const out = {};
+  for (const part of raw.split(`--${boundary}`)) {
+    const split = part.indexOf("\r\n\r\n");
+    if (split < 0) continue;
+    const head = part.slice(0, split);
+    const nameMatch = /name="([^"]*)"/i.exec(head);
+    if (!nameMatch) continue;
+    let value = part.slice(split + 4);
+    value = value.replace(/\r\n$/, "");
+    out[nameMatch[1]] = value;
+  }
+  return out;
+}
+
+async function readPayload(request) {
+  let raw = "";
+  try {
+    raw = await request.text();
+  } catch {
+    return null;
+  }
+  if (!raw || !raw.trim()) return null;
+  const contentType = (request.headers.get("content-type") || "").toLowerCase();
+
+  if (contentType.includes("application/json")) {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+  if (contentType.includes("multipart/form-data")) {
+    return multipartFields(raw, contentType);
+  }
+  if (contentType.includes("application/x-www-form-urlencoded")) {
+    return formFields(raw);
+  }
+  // No usable content type: try the contract shape, then a form body.
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") return parsed;
+  } catch {
+    /* not JSON */
+  }
+  return formFields(raw);
+}
+
 export async function handleContact(request, env) {
   if (request.method !== "POST") {
     return json({ error: "method_not_allowed" }, 405, { allow: "POST" });
   }
 
-  let payload = {};
+  let payload;
   try {
-    const raw = await request.text();
-    payload = raw ? JSON.parse(raw) : {};
+    payload = await readPayload(request);
   } catch {
+    return json({ error: "invalid_contact_message" }, 400);
+  }
+  if (!payload) {
     return json({ error: "invalid_contact_message" }, 400);
   }
 
   const email = typeof payload.email === "string" ? payload.email.trim() : "";
   const message = typeof payload.message === "string" ? payload.message.trim() : "";
+  const name = typeof payload.name === "string" ? payload.name.trim().slice(0, 200) : "";
 
   if (!EMAIL_RE.test(email) || message.length === 0) {
     return json({ error: "invalid_contact_message" }, 400);
